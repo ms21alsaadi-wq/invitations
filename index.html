@@ -94,6 +94,7 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .sd.on b{border-color:var(--gd);box-shadow:0 0 0 5px rgba(184,144,47,.16);color:var(--tx)}.sd.on small{color:var(--tx);font-weight:700}
 .sd.dn b{background:var(--gd);border-color:var(--gd);color:#fff}
 .wz{display:grid;grid-template-columns:1fr 340px;gap:34px;align-items:start}
+@media (min-width:861px){.wz .stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdh,70px) + 16px);align-self:start;max-height:calc(100vh - var(--hdh,70px) - 32px)}}
 #wz{max-width:760px}
 .prev{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:16px 20px;margin-bottom:18px;display:grid;gap:6px}
 .prev .x{position:absolute;inset-inline-end:14px;top:8px;background:none;border:0;font-size:24px;color:var(--mu);cursor:pointer}
@@ -607,6 +608,7 @@ button.hb{cursor:pointer}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
+(()=>{const f=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px')};addEventListener('resize',f);addEventListener('DOMContentLoaded',f);f()})();
 const SCANSLUG=new URLSearchParams(location.search).get('scan'),PASSTOK=new URLSearchParams(location.search).get('pass'),PUBSLUG=new URLSearchParams(location.search).get('i')||SCANSLUG||(PASSTOK?'pass':null);let PUB=null,user=null,afterAuth=null,sb=null,GUEST=null;const GT=(new URLSearchParams(location.search).get('t')||'').toUpperCase();
 const LOCKED=true;/* true = الموقع خاص بالمالك فقط (روابط الدعوات والبطاقات والماسح تبقى مفتوحة للضيوف) */
 const isLocked=()=>LOCKED&&!PUBSLUG;
