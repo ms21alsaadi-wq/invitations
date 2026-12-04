@@ -218,6 +218,15 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .inv .calm.mo .ft{font-size:15px;color:var(--cn);margin-top:10px}
 .inv .calm.mo .svd3{font:700 21px 'Dancing Script',cursive;color:var(--cc);background:none;border:0;padding:4px 8px;margin-top:8px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.inv .calm.mo .gd .on img{animation:none}}
+/* منى وعمر: التاريخ والوقت تحت الحرفين في الغلاف */
+.inv .pg.first .in:has(>.cdt){container-type:inline-size}
+.inv .cdt{position:absolute;left:0;right:0;top:min(46.5%,calc(100% - 74.5cqw));display:flex;justify-content:center;gap:38px;color:#3F3A3B;font-family:Tajawal,sans-serif;direction:rtl;z-index:1}
+.inv .cdt .cdc{display:grid;justify-items:center;gap:3px;line-height:1.25}
+.inv .cdt svg{width:24px;height:24px;margin-bottom:4px}
+.inv .cdt span{font-size:16px;font-weight:500}
+.inv .cdt b{font-size:16px;font-weight:500;direction:ltr;letter-spacing:.02em}
+.inv .cvm{display:flex;flex-direction:column;align-items:center;gap:12px;align-self:stretch;margin-bottom:22px!important}
+.inv .cvm>*{margin:0}
 /* program custom icons */
 .pr .prx{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mu);flex-wrap:wrap}
 .pr .pim{width:40px;height:40px;border-radius:10px;border:1.5px dashed var(--ln);background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:3px;font-size:16px;color:var(--mu)}
@@ -629,7 +638,7 @@ const T=[
 {n:'قصة العمر',b:['#D3EAE8','#B5D6D5'],ink:'#1E3A3F',ac:'#3F7479',f:'Amiri,serif',fx:'hearts',ev:'wedding',names:'نوف وعبدالعزيز',story:'teal'},
 {n:'قصة العمر · رملي',b:['#FBEBD3','#F0D0A8'],ink:'#4A2E20',ac:'#B0713F',f:'Amiri,serif',fx:'petals',ev:'wedding',names:'العنود وماجد',story:'sand'},
 {n:'ظرف الدعوة',b:['#F6EFDD','#E9DDC2'],ink:'#5A4326',ac:'#8B1E2B',f:'Amiri,serif',fx:'none',ev:'wedding',names:'ليلى وعمر',envt:1},
-{n:'منى وعمر',b:['#FBEEE9','#F6DDD6'],ink:'#6A3B45',ac:'#B8862B',f:'Amiri,serif',fx:'petals',ev:'wedding',names:'منى وعمر',bgt:1,bgs:MUB,pin:MUPIN,cal:'mo',heart:MUH}
+{n:'منى وعمر',b:['#FBEEE9','#F6DDD6'],ink:'#6A3B45',ac:'#B8862B',f:'Amiri,serif',fx:'petals',ev:'wedding',names:'منى وعمر',bgt:1,bgs:MUB,pin:MUPIN,cal:'mo',heart:MUH,cdt:1}
 ];
 /* ===== قصة العمر: مشاهد مرسومة بالفرشاة ===== */
 const STORY={
@@ -829,6 +838,11 @@ function topH(d,e){const hd=d.hd||'t',ff=d.tf?`;font-family:${d.tf}`:'';
   if(hd==='m')return `<p class="mono" style="--i:1${ff}">${monoT(d)}</p>`;
   if(hd==='i')return d.himg?`<img class="himg" style="--i:1" src="${d.himg}" alt="">`:'';
   return `<p class="pre" style="--i:1${ff}">${esc(d.title||e[1])}</p>`}
+function cdtH(d){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d.date||'');if(!m)return '';
+  const wd=new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long'}),tm=/^(\d{1,2}):(\d{2})/.exec(d.time||'');
+  const ci='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',ki='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  let th='';if(tm){const h=+tm[1];th=`<div class="cdc">${ki}<span>${h<12?'صباحاً':'مساء'}</span><b>${(h%12)||12}:${tm[2]}</b></div>`}
+  return `<div class="cdt" style="--i:5"><div class="cdc">${ci}<span>${wd}</span><b>${m[3]}.${m[2]}.${m[1]}</b></div>${th}</div>`}
 function calH(d,dt,ds,ts,vs,t,lt){
   const L=o=>dt.toLocaleDateString('ar-SA-u-ca-gregory'+(lt?'-nu-latn':''),o),mo=L({month:'long'}),dn=L({day:'numeric'}),wd=L({weekday:'long'}),yr=L({year:'numeric'});
   const st=tzT(d.date,d.time||'00:00',d.tz||'Asia/Riyadh'),v0=(vs[0]&&(vs[0].n||vs[0].a))||'',cl=['1','2','3','4','5'].includes(d.cals)?d.cals:(t&&t.bgt?'5':'1');
@@ -901,8 +915,9 @@ function inv(d,t){
   const sg=d.sg?(d.sg[0]==='u'?{img:(d.myArt||[])[+d.sg.slice(1)]}:SGS.find(x=>x.id===d.sg)):null;
   const fam=famStr(d);
   const artH=sg?(sg.img?`<img class="artimg" style="--i:0" src="${sg.img}" alt="">`:`<div class="art" style="--i:0;font-family:${sg.f};color:${sg.c};font-size:${sg.s}px">${sg.t}</div>`):'';
-  const cs=[`${(d.orn===undefined?!t.bgt:d.orn)?'<div class="orn"></div>':''}${artH}${topH(d,e)}${d.useImg&&d.nimg?`<img class="ni" style="--i:2" src="${d.nimg}" alt="">`:`<h2 class="nm" style="--i:2${d.nf?`;font-family:${d.nf}`:''}">${esc(d.names)}</h2>`}${fam?`<p class="fam" style="--i:3;font-family:${d.ff||'inherit'};font-size:${d.fs||18}px">${esc(fam)}</p>`:''}<div class="ms" style="--i:4;text-align:${d.ta||'center'};font-size:${d.tsz||15}px;letter-spacing:${d.tls||0}px;word-spacing:${(d.tls||0)*3}px;line-height:${d.tlh||1.6};--pp:${d.tps||0}px">${msgHtml(d)}</div>`,
-  `${ok?calH(d,dt,ds,ts,vs,t,lt):`<div class="wh" style="--i:0"><b>${ds}</b><span>${ts}</span></div>`}${t.pin?(fm?`<a class="pinart" style="--i:1" href="${esc(fm)}" target="_blank" rel="noopener" aria-label="الموقع على الخريطة"><img src="${t.pin}" alt=""></a>`:`<span class="pinart" style="--i:1"><img src="${t.pin}" alt=""></span>`):''}${vh}`,
+  const cvT=`${topH(d,e)}${d.useImg&&d.nimg?`<img class="ni" style="--i:2" src="${d.nimg}" alt="">`:`<h2 class="nm" style="--i:2${d.nf?`;font-family:${d.nf}`:''}">${esc(d.names)}</h2>`}${fam?`<p class="fam" style="--i:3;font-family:${d.ff||'inherit'};font-size:${d.fs||18}px">${esc(fam)}</p>`:''}<div class="ms" style="--i:4;text-align:${d.ta||'center'};font-size:${d.tsz||15}px;letter-spacing:${d.tls||0}px;word-spacing:${(d.tls||0)*3}px;line-height:${d.tlh||1.6};--pp:${d.tps||0}px">${msgHtml(d)}</div>`;
+  const cs=[`${(d.orn===undefined?!t.bgt:d.orn)?'<div class="orn"></div>':''}${artH}${t.cdt?cdtH(d):cvT}`,
+  `${t.cdt?`<div class="cvm" style="--i:0">${cvT}</div>`:''}${ok?calH(d,dt,ds,ts,vs,t,lt):`<div class="wh" style="--i:0"><b>${ds}</b><span>${ts}</span></div>`}${t.pin?(fm?`<a class="pinart" style="--i:1" href="${esc(fm)}" target="_blank" rel="noopener" aria-label="الموقع على الخريطة"><img src="${t.pin}" alt=""></a>`:`<span class="pinart" style="--i:1"><img src="${t.pin}" alt=""></span>`):''}${vh}`,
   `<p class="pre" style="--i:0">باقٍ على الموعد</p><div class="cd" style="--i:1" data-t="${ok?tzT(d.date,d.time||'00:00',d.tz||'Asia/Riyadh'):''}"></div>${d.rsOn===false?'':'<button class="rs" style="--i:2">تأكيد الحضور</button>'}${d.thx?`<p class="thx" style="--i:3${d.thc?`;color:${d.thc}`:''}">${esc(d.thx)}</p>`:''}`];
   if(prog.length)cs.splice(2,0,progH);
   if(rl.length)cs.splice(cs.length-1,0,rulesH);
