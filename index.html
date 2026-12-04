@@ -608,7 +608,7 @@ button.hb{cursor:pointer}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-(()=>{const f=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px')};addEventListener('resize',f);addEventListener('DOMContentLoaded',f);f()})();
+(()=>{const h=document.querySelector('header');if(!h)return;const f=()=>{if(h.offsetHeight)document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px')};if(window.ResizeObserver)new ResizeObserver(f).observe(h,{box:'border-box'});addEventListener('resize',f);addEventListener('load',f);if(document.fonts)document.fonts.ready.then(f);f()})();
 const SCANSLUG=new URLSearchParams(location.search).get('scan'),PASSTOK=new URLSearchParams(location.search).get('pass'),PUBSLUG=new URLSearchParams(location.search).get('i')||SCANSLUG||(PASSTOK?'pass':null);let PUB=null,user=null,afterAuth=null,sb=null,GUEST=null;const GT=(new URLSearchParams(location.search).get('t')||'').toUpperCase();
 const LOCKED=true;/* true = الموقع خاص بالمالك فقط (روابط الدعوات والبطاقات والماسح تبقى مفتوحة للضيوف) */
 const isLocked=()=>LOCKED&&!PUBSLUG;
