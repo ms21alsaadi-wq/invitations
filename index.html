@@ -812,7 +812,7 @@ function showPass(inv,name,n,token,quiet){const sh=inv&&inv.querySelector('.sht[
   if(!quiet){inv.querySelectorAll('.sht').forEach(x=>x.hidden=true);inv.querySelectorAll('.tb .ti').forEach(x=>x.classList.remove('on'));sh.hidden=false}return true}
 function syncNames(d){d.names=d.mode==='c'&&d.n2?d.n1+' & '+d.n2:d.n1}
 function tzT(ds,ts,tz){const[y,m,d]=ds.split('-').map(Number),[h,mi]=ts.split(':').map(Number),g=Date.UTC(y,m-1,d,h,mi);try{const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(g)).reduce((o,p)=>(o[p.type]=+p.value,o),{});return g-(Date.UTC(f.year,f.month-1,f.day,f.hour,f.minute)-g)}catch(_){return new Date(ds+'T'+ts).getTime()}}
-const sample=t=>{const d={ev:t.ev,msg:'يتشرفون بدعوتكم ..\nونسعد بحضوركم ومشاركتنا الفرحة',msgH:'<div>يتشرفون بدعوتكم ..</div><div>ونسعد بحضوركم ومشاركتنا الفرحة</div>',title:'',thx:'مع خالص الحب والامتنان',tz:'Asia/Riyadh',date:inDays(40),time:'20:00',venue:'قاعة الندى، الرياض',map:'',vs:[{n:'قاعة الندى',a:'الرياض',m:''}],dcT:'كود اللباس',dcD:'لباس المناسبة',dcc:[...DCC],showProg:true,prog:[{t:'استقبال الضيوف',h:'18:00',ic:''},{t:'العشاء',h:'19:30',ic:''},{t:'الحفل',h:'21:00',ic:''}]};nm(d,t.names);return d};
+const sample=t=>{const d={ev:t.ev,msg:'يتشرفون بدعوتكم ..\nونسعد بحضوركم ومشاركتنا الفرحة',msgH:'<div>يتشرفون بدعوتكم ..</div><div>ونسعد بحضوركم ومشاركتنا الفرحة</div>',title:'',tz:'Asia/Riyadh',date:inDays(40),time:'20:00',venue:'قاعة الندى، الرياض',map:'',vs:[{n:'قاعة الندى',a:'الرياض',m:''}],dcT:'كود اللباس',dcD:'لباس المناسبة',dcc:[...DCC],showProg:true,prog:[{t:'استقبال الضيوف',h:'18:00',ic:''},{t:'العشاء',h:'19:30',ic:''},{t:'الحفل',h:'21:00',ic:''}]};nm(d,t.names);return d};
 const CU={n:'تصميم مخصص',b:['#222','#111'],ink:'#fff',ac:'#F2D58A',f:'Tajawal,sans-serif',fx:'gold',custom:1};
 const tp=()=>S.t==='c'?CU:T[S.t];
 let S={t:0,d:sample(T[0])};
@@ -931,11 +931,11 @@ function inv(d,t){
   const useEnv=d.env!==false&&!!t.envt;const sl=d.env===false?'':useEnv?`<button class="sl env" aria-label="افتح الدعوة"><div class="ves"><div class="vew"></div><div class="vecd">${(d.hd||'t')==='t'?`<i>${esc(d.title||e[1])}</i>`:(d.hd==='m'?`<i class="vmono">${monoT(d)}</i>`:'')}<b style="${d.nf?`font-family:${d.nf}`:''}">${esc(d.names)}</b></div><div class="veb"><div class="venm" style="${d.ef?`font-family:${d.ef}`:''}">${envN.map(x=>`<i>${esc(x)}</i>`).join('')}</div><div class="veh">اضغط على الختم لفتح الدعوة</div></div><div class="vepk"></div><div class="vef"><div class="vefi"></div><div class="vefb"></div><div class="vesl"></div></div></div></button>`:`<button class="sl" aria-label="افتح الدعوة">${d.seal?`<span class="sbd"><img src="${d.seal}" alt=""></span><small class="sop">افتح</small>`:`<span class="sbd" style="${d.ef?`font-family:${d.ef}`:''}">${envN.map(x=>`<i>${esc(x)}</i>`).join('')}<small>افتح</small></span>`}</button>`;
   const sg=d.sg?(d.sg[0]==='u'?{img:(d.myArt||[])[+d.sg.slice(1)]}:SGS.find(x=>x.id===d.sg)):null;
   const fam=famStr(d);
-  const artH=sg?(sg.img?`<img class="artimg" style="--i:0" src="${sg.img}" alt="">`:`<div class="art" style="--i:0;font-family:${sg.f};color:${sg.c};font-size:${sg.s}px">${sg.t}</div>`):'';
+  const artH='';
   const cvT=`${topH(d,e)}${d.useImg&&d.nimg?`<img class="ni" style="--i:2" src="${d.nimg}" alt="">`:`<h2 class="nm" style="--i:2${d.nf?`;font-family:${d.nf}`:''}">${esc(d.names)}</h2>`}${fam?`<p class="fam" style="--i:3;font-family:${d.ff||'inherit'};font-size:${d.fs||18}px">${esc(fam)}</p>`:''}<div class="ms" style="--i:4;text-align:${d.ta||'center'};font-size:${d.tsz||15}px;letter-spacing:${d.tls||0}px;word-spacing:${(d.tls||0)*3}px;line-height:${d.tlh||1.6};--pp:${d.tps||0}px">${msgHtml(d)}</div>`;
   const cs=[`${(d.orn===undefined?!t.bgt:d.orn)?'<div class="orn"></div>':''}${artH}${t.mono?monoH(d,t):''}${t.cdt?cdtH(d):cvT}`,
   `${t.cdt?`<div class="cvm" style="--i:0">${cvT}</div>`:''}${ok?calH(d,dt,ds,ts,vs,t,lt):`<div class="wh" style="--i:0"><b>${ds}</b><span>${ts}</span></div>`}${t.pin?(fm?`<a class="pinart" style="--i:1" href="${esc(fm)}" target="_blank" rel="noopener" aria-label="الموقع على الخريطة"><img src="${t.pin}" alt=""></a>`:`<span class="pinart" style="--i:1"><img src="${t.pin}" alt=""></span>`):''}${vh}`,
-  `<p class="pre" style="--i:0">باقٍ على الموعد</p><div class="cd" style="--i:1" data-t="${ok?tzT(d.date,d.time||'00:00',d.tz||'Asia/Riyadh'):''}"></div>${d.rsOn===false?'':'<button class="rs" style="--i:2">تأكيد الحضور</button>'}${d.thx?`<p class="thx" style="--i:3${d.thc?`;color:${d.thc}`:''}">${esc(d.thx)}</p>`:''}`];
+  `<p class="pre" style="--i:0">باقٍ على الموعد</p><div class="cd" style="--i:1" data-t="${ok?tzT(d.date,d.time||'00:00',d.tz||'Asia/Riyadh'):''}"></div>${d.rsOn===false?'':'<button class="rs" style="--i:2">تأكيد الحضور</button>'}`];
   if(prog.length)cs.splice(2,0,progH);
   if(rl.length)cs.splice(cs.length-1,0,rulesH);
   if(dcs.length)cs.splice(cs.length-1,0,dcH);
@@ -1101,7 +1101,7 @@ const ST=[
   const fo=v=>FONTS.map(([l,f])=>`<option value="${f}"${v===f?' selected':''}>${l}</option>`).join('');
   const tzo=TZ.map(z=>`<option${(d.tz||'Asia/Riyadh')===z?' selected':''}>${z}</option>`).join('');
   const names=d.mode==='c'?`<div class="two"><label>الاسم الأول *<input data-k="n1" maxlength="20" value="${esc(d.n1)}"></label><label>الاسم الثاني *<input data-k="n2" maxlength="20" value="${esc(d.n2)}"></label></div>`:`<label>الاسم *<input data-k="n1" maxlength="30" value="${esc(d.n1)}"></label>`;
-  const tail=th===0?`<label>نص الشكر<input data-k="thx" maxlength="50" value="${esc(d.thx)}"></label><div class="cl" style="margin-top:14px"><b>لون النص</b><div class="cr2"><input type="color" data-c="thc" value="${d.thc||'#111111'}" aria-label="لون النص"><input type="text" data-c="thc" dir="ltr" maxlength="7" placeholder="#111111" value="${d.thc||''}" aria-label="لون النص (hex)"><button class="xx" data-a="clr" data-c="thc" aria-label="مسح">×</button></div></div><p class="hint" style="margin-top:6px">سيتم تطبيق هذا اللون على نص الامتنان في دعوتك.</p>`:sgBody(d);
+  
   const mb=tp().mono?`<div class="imgc mnb"><div class="lb" style="margin-top:0">✒️ الحرفان في صفحة الغلاف</div><p class="hint">ارفع صورة PNG بخلفية شفافة، ثم اضبط حجمها ومكانها.</p><button class="up has" data-a="pick" data-u="mono" style="background-image:url('${/^data:image\//.test(d.mono||'')?d.mono:tp().mono}');background-size:contain;background-repeat:no-repeat;background-position:center"><span data-ic="up"></span>${d.mono?'تغيير الصورة':'ارفع صورة PNG للحرفين'}</button><input type="file" accept="image/png" id="u-mono" data-up="mono" hidden>
 <label class="rg">الحجم (التكبير والتصغير من المنتصف)<input type="range" dir="ltr" min="30" max="200" step="5" data-k="monoS" value="${d.monoS??100}" aria-label="حجم الحرفين"></label>
 <label class="rg">المكان (يمين ويسار)<input type="range" dir="ltr" min="-40" max="40" step="1" data-k="monoX" value="${d.monoX??0}" aria-label="مكان الحرفين أفقياً"></label>
@@ -1125,8 +1125,7 @@ ${names}
 <label>📅 تاريخ ووقت الحدث *<input type="datetime-local" data-dtl="1" value="${d.date}T${d.time}"></label>
 <div class="tzr"><select data-k="tz" aria-label="المنطقة الزمنية">${tzo}</select></div>
 <p style="margin:10px 0 0"><button class="pill hjb" data-a="hj" aria-pressed="${!!d.hj}">🌙 استخدم التاريخ الهجري</button></p>
-<div class="two" style="margin-top:18px"><button class="op ev gl" data-th="0" aria-pressed="${th===0}">نص الشكر</button><button class="op ev gl" data-th="1" aria-pressed="${th===1}">اقتراحات</button></div>
-${tail}`}},
+`}},
 {t:'الدعوة',q:'الآن نكتب نص الدعوة 💌',b:()=>{const d=S.d;
   const fo=v=>FONTS.map(([l,f])=>`<option value="${f}"${v===f?' selected':''}>${l}</option>`).join('');
   const op=(a,v)=>a.map(n=>`<option${v===n?' selected':''}>${n}</option>`).join('');
