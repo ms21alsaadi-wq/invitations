@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://malsaadi.com/og.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700&family=El+Messiri:wght@400;700&family=Great+Vibes&family=Dancing+Script:wght@600;700&family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700&family=Almarai:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;700&family=Readex+Pro:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Scheherazade+New:wght@400;700&family=Markazi+Text:wght@400;700&family=Lalezar&family=Changa:wght@400;700&family=Marhey:wght@400;700&family=El+Messiri:wght@400;700&family=Great+Vibes&family=Dancing+Script:wght@600;700&family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#FCFBF8;--sf:#fff;--tx:#1E2433;--mu:#6B7280;--ln:#EDE7D8;--pr:#8C6D22;--on:#fff;--gd:#B8902F;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1413;--sf:#13201E;--tx:#EAF1EF;--mu:#9DB0AB;--ln:#243532;--pr:#D6B15E;--on:#0B1413;--gd:#D6B15E;color-scheme:dark}}
@@ -1067,7 +1067,11 @@ const cvb=()=>{
 <div class="bx"><div class="bt">🖼️ ختم الظرف</div><p class="hint">الصورة المعروضة على زر فتح الدعوة، تتجاوز الإعداد الافتراضي للقالب.</p>${up('seal','ارفع صورة الختم','موصى به: 200×200 بكسل · PNG مربع بخلفية شفافة',S.d.seal)}${S.d.seal?'<button class="lk" data-a="rmseal">إزالة الختم</button>':''}</div>
 <div class="strip">${pb.map(i=>`<button data-pg="${i}" aria-pressed="${cp===i}"${b[i]?` style="background-image:url('${b[i]}')"`:''}>${b[i]?'':'<span data-ic="img"></span>'}<small>صفحة ${i+1}</small></button>`).join('')}</div>`;
 };
-const FONTS=[['أميري (نسخ كلاسيكي)',"'Amiri',serif"],['رقعة',"'Aref Ruqaa',serif"],['كوفي',"'Reem Kufi',sans-serif"],['تجوال (عصري)',"'Tajawal',sans-serif"],['القاهرة',"'Cairo',sans-serif"],['المسيري (فاخر)',"'El Messiri',sans-serif"]];
+const FONTS=[
+['القاهرة — Cairo',"'Cairo',sans-serif",'خطوط حديثة وبسيطة'],['تجوال — Tajawal',"'Tajawal',sans-serif",'خطوط حديثة وبسيطة'],['المراعي — Almarai',"'Almarai',sans-serif",'خطوط حديثة وبسيطة'],['بلكس — IBM Plex Sans Arabic',"'IBM Plex Sans Arabic',sans-serif",'خطوط حديثة وبسيطة'],['ريدكس — Readex Pro',"'Readex Pro',sans-serif",'خطوط حديثة وبسيطة'],['نوتو كوفي — Noto Kufi Arabic',"'Noto Kufi Arabic',sans-serif",'خطوط حديثة وبسيطة'],
+['أميري — Amiri',"'Amiri',serif",'خطوط كلاسيكية'],['نوتو نسخ — Noto Naskh Arabic',"'Noto Naskh Arabic',serif",'خطوط كلاسيكية'],['شهرزاد — Scheherazade New',"'Scheherazade New',serif",'خطوط كلاسيكية'],['مركزي — Markazi Text',"'Markazi Text',serif",'خطوط كلاسيكية'],
+['المسيري — El Messiri',"'El Messiri',sans-serif",'خطوط للعناوين والتصاميم'],['ريم كوفي — Reem Kufi',"'Reem Kufi',sans-serif",'خطوط للعناوين والتصاميم'],['لاله زار — Lalezar',"'Lalezar',sans-serif",'خطوط للعناوين والتصاميم'],['رقعة — Aref Ruqaa',"'Aref Ruqaa',serif",'خطوط للعناوين والتصاميم'],['تشانجا — Changa',"'Changa',sans-serif",'خطوط للعناوين والتصاميم'],['مرحي — Marhey',"'Marhey',sans-serif",'خطوط للعناوين والتصاميم']];
+const FO=v=>[...new Set(FONTS.map(x=>x[2]))].map(g=>`<optgroup label="${g}">${FONTS.filter(x=>x[2]===g).map(([l,f])=>`<option value="${f}"${v===f?' selected':''}>${l}</option>`).join('')}</optgroup>`).join('');
 const TZ=['Asia/Riyadh','Asia/Dubai','Asia/Kuwait','Asia/Qatar','Asia/Bahrain','Africa/Cairo','Asia/Amman','Europe/London'];
 const SUG=['مع خالص الحب والامتنان','بحضوركم تكتمل فرحتنا','شاكرين لكم حسن تواصلكم','نسعد بمشاركتكم فرحتنا','جزاكم الله خيراً على حضوركم'];
 function pv(){const d=S.d,a=$('#pv-t'),b=$('#pv-n'),g=$('#pv-g'),e2=$('#pv-e');if(g){g.textContent='أنتم مدعوون';g.style.fontFamily=d.gf||''}if(e2){e2.textContent=d.names||'عمر & منى';e2.style.fontFamily=d.ef||''}if(a){a.textContent=d.hd==='m'?monoT(d).replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&'):(d.title||'حفل الزفاف');a.style.fontFamily=d.tf||''}if(b){b.textContent=d.names||'أحمد & سارة';b.style.fontFamily=d.nf||''}
@@ -1102,7 +1106,7 @@ const ST=[
 {t:'نوع المناسبة',q:'ما نوع المناسبة؟ 🎉',b:()=>`<div class="opts ev2">${Object.entries(E).map(([v,x])=>`<button class="op ev" data-ev="${v}" aria-pressed="${S.d.ev===v}"><span>${x[0]} ${x[2]}</span>${x[3]?'<small>فردي</small>':''}</button>`).join('')}</div>`},
 {t:'اختيار القالب',q:'رائع! اختر قالباً يناسب احتفالك. ✨',b:()=>cv?cvb():`<button class="cust" data-a="cust"><span class="ci" data-ic="pal"></span><span><b>تصميم مخصص</b><small>ارفع خلفيتك الخاصة للدعوة</small></span><span data-ic="chl"></span></button>${bgOf(S.d)?`<div class="priv"><div class="ph"><span>🔒 تصميمك المخصص</span><em>1</em></div><button class="rw" data-tp="c" aria-pressed="${S.t==='c'}"><span><b>خلفيتك المخصصة</b><small>صورة مرفوعة</small></span><i class="tn" style="background:url('${bgOf(S.d)}') center/cover"></i></button><button class="lk" data-a="rmbg">إزالة الخلفية</button></div>`:''}<div class="cr"><span class="pl">🎯 ${T.length} قوالب لمناسبتك</span><button class="lk" data-a="all">${showAll?'عرض أقل':'عرض الكل'}</button></div><button class="sc" data-a="up" aria-label="للأعلى" data-ic="chu"></button><div class="lst${showAll?' full':''}">${T.map((t,i)=>rw(i,t)).join('')}</div><button class="sc" data-a="dn" aria-label="للأسفل" data-ic="chd"></button>`},
 {t:'المعلومات الأساسية',q:'أخبرني عن الحدث — الأسماء والعنوان والتاريخ 📅',b:()=>{const d=S.d;if(d.n1===undefined)nm(d,d.names||'');
-  const fo=v=>FONTS.map(([l,f])=>`<option value="${f}"${v===f?' selected':''}>${l}</option>`).join('');
+  const fo=FO;
   const tzo=TZ.map(z=>`<option${(d.tz||'Asia/Riyadh')===z?' selected':''}>${z}</option>`).join('');
   const names=d.mode==='c'?`<div class="two"><label>الاسم الأول *<input data-k="n1" maxlength="20" value="${esc(d.n1)}"></label><label>الاسم الثاني *<input data-k="n2" maxlength="20" value="${esc(d.n2)}"></label></div>`:`<label>الاسم *<input data-k="n1" maxlength="30" value="${esc(d.n1)}"></label>`;
   
@@ -1131,7 +1135,7 @@ ${names}
 <p style="margin:10px 0 0"><button class="pill hjb" data-a="hj" aria-pressed="${!!d.hj}">🌙 استخدم التاريخ الهجري</button></p>
 `}},
 {t:'الدعوة',q:'الآن نكتب نص الدعوة 💌',b:()=>{const d=S.d;
-  const fo=v=>FONTS.map(([l,f])=>`<option value="${f}"${v===f?' selected':''}>${l}</option>`).join('');
+  const fo=FO;
   const op=(a,v)=>a.map(n=>`<option${v===n?' selected':''}>${n}</option>`).join('');
   const al=(v,pth)=>`<button class="eb" data-ta="${v}" aria-pressed="${(d.ta||'center')===v}" aria-label="محاذاة"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${pth}"/></svg></button>`;
   const st=(f,lab,val)=>`<span class="stp2"><small>${lab}</small><button class="eb" data-a="adj" data-f="${f}" data-dl="-1" aria-label="إنقاص">−</button><output>${val}</output><button class="eb" data-a="adj" data-f="${f}" data-dl="1" aria-label="زيادة">+</button></span>`;
@@ -1242,7 +1246,7 @@ ${d.qe?`<button class="trybtn" data-a="qtry">✨ جرّب كيف يستقبل ض
 <div class="imgc"><div class="lb">🪟 كروت الزجاج</div><div class="rowt"><div><span>المعلومات داخل كروت زجاج</span><small>كل قسم في صفحات الدعوة يظهر داخل كرت زجاجي شفاف</small></div><button class="sw2" role="switch" aria-checked="${d.gls===undefined?!!tp().gls:!!d.gls}" aria-label="كروت الزجاج" data-a="gls"></button></div>${(d.gls===undefined?!!tp().gls:d.gls)?`<label class="rg">الشفافية (كل ما قلّ الرقم زادت الشفافية)<input type="range" dir="ltr" min="0" max="100" step="5" data-k="gla" value="${d.gla??35}" aria-label="شفافية الكروت"></label><label class="rg">ضبابية الخلفية خلف الكرت<input type="range" dir="ltr" min="0" max="24" step="1" data-k="glb" value="${d.glb??10}" aria-label="ضبابية الكروت"></label>`:''}</div>
 <div class="imgc"><div class="lb">🧰 شريط الأدوات السفلي</div>${col('ic','◈','لون الأيقونات','#ffffff')}${col('tt','Aa','لون كلمات الأيقونات','#ffffff')}${col('cc','📷','لون زر الكاميرا','#C9A24B')}${col('tbg','▭','لون خلفية الشريط','#ffffff')}</div>
 <div class="imgc"><div class="lb">📅 شكل التقويم</div><div class="two" style="grid-template-columns:repeat(5,1fr)">${cs.map(([v,l])=>`<button class="op ev gl" data-a="cals" data-v="${v}" aria-pressed="${(d.cals||(tp().bgt?'5':'1'))===v}">${l}</button>`).join('')}</div>${col('cac','🎨','لون التقويم','#B8862B')}<p class="hint">الشكل يظهر في صفحة الموعد داخل الدعوة — مرّر المعاينة للأسفل لتشوفه.</p></div>`}},
-{t:'إعدادات إضافية',q:'اقتربنا من النهاية! تفضيلات أخيرة؟ 🎨',b:()=>{const d=S.d,fo=v=>FONTS.map(([l,f])=>`<option value="${f}"${v===f?' selected':''}>${l}</option>`).join('');
+{t:'إعدادات إضافية',q:'اقتربنا من النهاية! تفضيلات أخيرة؟ 🎨',b:()=>{const d=S.d,fo=FO;
   return `<div class="imgc" style="margin-top:0"><label style="margin:0">خط النص العام<select data-k="gf"><option value="">افتراضي (حسب القالب)</option>${fo(d.gf)}</select></label><div class="pvb" id="pv-g"></div>
 <label>خط اسم الظرف<select data-k="ef"><option value="">افتراضي</option>${fo(d.ef)}</select></label><div class="pvb g" id="pv-e"></div>
 <div class="rowt"><div><span>عرض الظرف عند فتح الدعوة</span><small>تظهر دائرة بأسماء العروسين ويضغط الضيف لفتح الدعوة</small></div><button class="sw2" role="switch" aria-checked="${d.env!==false}" aria-label="عرض الظرف عند فتح الدعوة" data-a="tgo" data-t="env"></button></div>
