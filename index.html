@@ -227,11 +227,11 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .inv .pg.first .in:has(>.cdt),.inv .pg.first .in:has(>.mono){container-type:inline-size}
 .inv .mono{position:absolute;left:0;right:0;top:min(6.91%,calc(100% - 131cqw));height:max(39.4%,55.45cqw);pointer-events:none;z-index:1}
 .inv .mono img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:center center}
-.inv .cdt{position:absolute;left:0;right:0;top:min(46.5%,calc(100% - 74.5cqw));display:flex;justify-content:center;gap:38px;color:#3F3A3B;font-family:Tajawal,sans-serif;direction:rtl;z-index:1}
+.inv .cdt{--cs:1;position:absolute;left:0;right:0;top:min(46.5%,calc(100% - 74.5cqw));display:flex;justify-content:center;gap:calc(38px*var(--cs));color:#3F3A3B;font-family:Tajawal,sans-serif;direction:rtl;z-index:1}
 .inv .cdt .cdc{display:grid;justify-items:center;gap:3px;line-height:1.25}
-.inv .cdt svg{width:24px;height:24px;margin-bottom:4px}
-.inv .cdt span{font-size:16px;font-weight:500}
-.inv .cdt b{font-size:16px;font-weight:500;direction:ltr;letter-spacing:.02em}
+.inv .cdt svg{width:calc(24px*var(--cs));height:calc(24px*var(--cs));margin-bottom:4px}
+.inv .cdt span{font-size:calc(16px*var(--cs));font-weight:500}
+.inv .cdt b{font-size:calc(16px*var(--cs));font-weight:500;direction:ltr;letter-spacing:.02em}
 .inv .cvm{display:flex;flex-direction:column;align-items:center;gap:12px;align-self:stretch;margin-bottom:22px!important}
 .inv .cvm>*{margin:0}
 /* program custom icons */
@@ -853,7 +853,8 @@ function cdtH(d){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d.date||'');if(!m)retu
   const wd=new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long'}),tm=/^(\d{1,2}):(\d{2})/.exec(d.time||'');
   const ci='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',ki='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   let th='';if(tm){const h=+tm[1];th=`<div class="cdc">${ki}<span>${h<12?'صباحاً':'مساء'}</span><b>${(h%12)||12}:${tm[2]}</b></div>`}
-  return `<div class="cdt" style="--i:5"><div class="cdc">${ci}<span>${wd}</span><b>${m[3]}.${m[2]}.${m[1]}</b></div>${th}</div>`}
+  const cs=Math.min(160,Math.max(60,+(d.cdtS??100)||100))/100,cc=/^#[0-9a-f]{6}$/i.test(d.cdtC||'')?d.cdtC:'';
+  return `<div class="cdt" style="--i:5;--cs:${cs}${cc?`;color:${cc}`:''}"><div class="cdc">${ci}<span>${wd}</span><b>${m[3]}.${m[2]}.${m[1]}</b></div>${th}</div>`}
 function calH(d,dt,ds,ts,vs,t,lt){
   const L=o=>dt.toLocaleDateString('ar-SA-u-ca-gregory'+(lt?'-nu-latn':''),o),mo=L({month:'long'}),dn=L({day:'numeric'}),wd=L({weekday:'long'}),yr=L({year:'numeric'});
   const st=tzT(d.date,d.time||'00:00',d.tz||'Asia/Riyadh'),v0=(vs[0]&&(vs[0].n||vs[0].a))||'',cl=['1','2','3','4','5'].includes(d.cals)?d.cals:(t&&t.bgt?'5':'1');
@@ -1099,7 +1100,10 @@ const ST=[
   const mb=tp().mono?`<div class="imgc mnb"><div class="lb" style="margin-top:0">✒️ الحرفان في صفحة الغلاف</div><p class="hint">ارفع صورة PNG بخلفية شفافة، ثم اضبط حجمها ومكانها.</p><button class="up has" data-a="pick" data-u="mono" style="background-image:url('${/^data:image\//.test(d.mono||'')?d.mono:tp().mono}');background-size:contain;background-repeat:no-repeat;background-position:center"><span data-ic="up"></span>${d.mono?'تغيير الصورة':'ارفع صورة PNG للحرفين'}</button><input type="file" accept="image/png" id="u-mono" data-up="mono" hidden>
 <label class="rg">الحجم (التكبير والتصغير من المنتصف)<input type="range" dir="ltr" min="30" max="200" step="5" data-k="monoS" value="${d.monoS??100}" aria-label="حجم الحرفين"></label>
 <label class="rg">المكان (يمين ويسار)<input type="range" dir="ltr" min="-40" max="40" step="1" data-k="monoX" value="${d.monoX??0}" aria-label="مكان الحرفين أفقياً"></label>
-<div class="mnr"><button class="pill sm" data-a="monoc">توسيط</button>${d.mono||d.monoS!=null||d.monoX!=null?'<button class="pill sm" data-a="monor">استرجاع الأصلي</button>':''}</div></div>`:'';
+<div class="mnr"><button class="pill sm" data-a="monoc">توسيط</button>${d.mono||d.monoS!=null||d.monoX!=null?'<button class="pill sm" data-a="monor">استرجاع الأصلي</button>':''}</div>
+<div class="lb" style="margin-top:22px">🗓️ التاريخ والوقت تحت الحرفين</div>
+<label class="rg">الحجم<input type="range" dir="ltr" min="60" max="160" step="5" data-k="cdtS" value="${d.cdtS??100}" aria-label="حجم التاريخ والوقت"></label>
+<div class="cl" style="margin-top:14px"><b><span>🎨</span>اللون</b><div class="cr2"><input type="color" data-c="cdtC" value="${d.cdtC||'#3F3A3B'}" aria-label="لون التاريخ والوقت"><input type="text" data-c="cdtC" dir="ltr" maxlength="7" placeholder="#3F3A3B" value="${d.cdtC||''}" aria-label="لون التاريخ والوقت (hex)"><button class="xx" data-a="clr" data-c="cdtC" aria-label="مسح">×</button></div></div></div>`:'';
   return `${mb}<div class="hintb">💡 مثال: العنوان: «حفل زفاف أحمد وسارة» · التاريخ: الجمعة 20 يونيو 2025</div>
 <div class="lb" style="margin-top:0">أعلى الدعوة (فوق الأسماء)</div><div class="two" style="grid-template-columns:repeat(4,1fr)">${[['t','نص'],['m','حروف أولى'],['i','صورة'],['n','إخفاء']].map(([v,l])=>`<button class="op ev gl" data-a="hd" data-v="${v}" aria-pressed="${(d.hd||'t')===v}">${l}</button>`).join('')}</div>
 ${(d.hd||'t')==='t'?`<label>عنوان الحدث<textarea data-k="title" maxlength="150" rows="2" placeholder="${esc((E[d.ev]||E.dinner)[1])}">${esc(d.title)}</textarea></label><p class="hint">تقدر تكتب سطرين أو أكثر — اضغط Enter لسطر جديد.</p>`:''}
