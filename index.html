@@ -217,6 +217,12 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .mnb .up.has{min-height:130px}
 .mnb .rg{display:grid;gap:6px;margin-top:14px}
 .mnb .rg input{width:100%;accent-color:var(--gd)}
+.fpl{margin-top:14px}
+.fpk{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:minmax(132px,1fr);gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:6px 0 4px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.fpo{scroll-snap-align:start;display:grid;gap:4px;justify-items:center;align-content:center;min-height:74px;padding:8px 6px;border:1.5px solid var(--ln,#e5ddd0);border-radius:14px;background:var(--bg,#fff);color:inherit;cursor:pointer;font:inherit;text-align:center}
+.fpo b{font-size:17px;line-height:1.35;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fpo small{font-size:11px;color:var(--mu,#888)}
+.fpo[aria-pressed="true"]{border-color:var(--gd,#b8902f);box-shadow:0 0 0 3px color-mix(in srgb,var(--gd,#b8902f) 22%,transparent)}
 .mnb .mnr{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .inv .calm.mo{--cc:#ce8095;--cn:#562232;width:min(300px,100%)}
 .inv .calm.mo .mm{font:700 32px/1.2 'Dancing Script',cursive;color:#ef9f89;margin-bottom:12px}
@@ -239,6 +245,7 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .inv .cdt b{font-size:calc(16px*var(--cs));font-weight:500;direction:ltr;letter-spacing:.02em}
 .inv .cvm{display:flex;flex-direction:column;align-items:center;gap:12px;align-self:stretch;margin-bottom:22px!important}
 .inv .cvm>*{margin:0}
+.inv .cvm .nmb{margin-top:10px!important}
 .inv.gls .pg.sec .in>*:not(.pinart):not(.rs):not(.pre):not(:empty){background:rgba(255,255,255,var(--ga));border:1px solid rgba(255,255,255,calc(var(--ga) + .3));-webkit-backdrop-filter:blur(var(--gb));backdrop-filter:blur(var(--gb));border-radius:22px;padding:18px 16px;box-shadow:0 8px 26px rgba(0,0,0,.08);box-sizing:border-box;align-self:stretch;width:auto;max-width:none;overflow:visible}
 .inv.gls .pg.sec .in>* .ms{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
 /* program custom icons */
@@ -654,7 +661,7 @@ const T=[
 {n:'قصة العمر',b:['#D3EAE8','#B5D6D5'],ink:'#1E3A3F',ac:'#3F7479',f:'Amiri,serif',fx:'hearts',ev:'wedding',names:'نوف وعبدالعزيز',story:'teal'},
 {n:'قصة العمر · رملي',b:['#FBEBD3','#F0D0A8'],ink:'#4A2E20',ac:'#B0713F',f:'Amiri,serif',fx:'petals',ev:'wedding',names:'العنود وماجد',story:'sand'},
 {n:'ظرف الدعوة',b:['#F6EFDD','#E9DDC2'],ink:'#5A4326',ac:'#8B1E2B',f:'Amiri,serif',fx:'none',ev:'wedding',names:'ليلى وعمر',envt:1},
-{n:'منى وعمر',b:['#FBEEE9','#F6DDD6'],ink:'#6A3B45',ac:'#B8862B',f:'Amiri,serif',fx:'petals',ev:'wedding',names:'منى وعمر',bgt:1,bgs:MUB,pin:MUPIN,cal:'mo',heart:MUH,cdt:1,mono:MUL,gls:1}
+{n:'منى وعمر',b:['#FBEEE9','#F6DDD6'],ink:'#6A3B45',ac:'#B8862B',f:'Amiri,serif',fx:'petals',ev:'wedding',names:'منى وعمر',bgt:1,bgs:MUB,pin:MUPIN,cal:'mo',heart:MUH,cdt:1,mono:MUL,gls:1,npos:'b'}
 ];
 /* ===== قصة العمر: مشاهد مرسومة بالفرشاة ===== */
 const STORY={
@@ -934,7 +941,8 @@ function inv(d,t){
   const sg=d.sg?(d.sg[0]==='u'?{img:(d.myArt||[])[+d.sg.slice(1)]}:SGS.find(x=>x.id===d.sg)):null;
   const fam=famStr(d);
   const artH='';
-  const cvT=`${topH(d,e)}${d.useImg&&d.nimg?`<img class="ni" style="--i:2" src="${d.nimg}" alt="">`:`<h2 class="nm" style="--i:2${d.nf?`;font-family:${d.nf}`:''}">${esc(d.names)}</h2>`}${fam?`<p class="fam" style="--i:3;font-family:${d.ff||'inherit'};font-size:${d.fs||18}px">${esc(fam)}</p>`:''}<div class="ms" style="--i:4;text-align:${d.ta||'center'};font-size:${d.tsz||15}px;letter-spacing:${d.tls||0}px;word-spacing:${(d.tls||0)*3}px;line-height:${d.tlh||1.6};--pp:${d.tps||0}px">${msgHtml(d)}</div>`;
+  const nmB=t.cdt&&(d.npos||(t.npos||'t'))==='b',nmH=d.useImg&&d.nimg?`<img class="ni" style="--i:${nmB?5:2}" src="${d.nimg}" alt="">`:`<h2 class="nm${nmB?' nmb':''}" style="--i:${nmB?5:2}${d.nf?`;font-family:${d.nf}`:''}">${esc(d.names)}</h2>`;
+  const cvT=`${topH(d,e)}${nmB?'':nmH}${fam?`<p class="fam" style="--i:3;font-family:${d.ff||'inherit'};font-size:${d.fs||18}px">${esc(fam)}</p>`:''}<div class="ms" style="--i:4;text-align:${d.ta||'center'};font-size:${d.tsz||15}px;letter-spacing:${d.tls||0}px;word-spacing:${(d.tls||0)*3}px;line-height:${d.tlh||1.6};--pp:${d.tps||0}px">${msgHtml(d)}</div>${nmB?nmH:''}`;
   const cs=[`${(d.orn===undefined?!t.bgt:d.orn)?'<div class="orn"></div>':''}${artH}${t.mono?monoH(d,t):''}${t.cdt?cdtH(d):cvT}`,
   `${t.cdt?`<div class="cvm" style="--i:0">${cvT}</div>`:''}${ok?calH(d,dt,ds,ts,vs,t,lt):`<div class="wh" style="--i:0"><b>${ds}</b><span>${ts}</span></div>`}${t.pin?(fm?`<a class="pinart" style="--i:1" href="${esc(fm)}" target="_blank" rel="noopener" aria-label="الموقع على الخريطة"><img src="${t.pin}" alt=""></a>`:`<span class="pinart" style="--i:1"><img src="${t.pin}" alt=""></span>`):''}${vh}`,
   `<p class="pre" style="--i:0">باقٍ على الموعد</p><div class="cd" style="--i:1" data-t="${ok?tzT(d.date,d.time||'00:00',d.tz||'Asia/Riyadh'):''}"></div>${d.rsOn===false?'':'<button class="rs" style="--i:2">تأكيد الحضور</button>'}`];
@@ -1071,6 +1079,7 @@ const FONTS=[
 ['القاهرة — Cairo',"'Cairo',sans-serif",'خطوط حديثة وبسيطة'],['تجوال — Tajawal',"'Tajawal',sans-serif",'خطوط حديثة وبسيطة'],['المراعي — Almarai',"'Almarai',sans-serif",'خطوط حديثة وبسيطة'],['بلكس — IBM Plex Sans Arabic',"'IBM Plex Sans Arabic',sans-serif",'خطوط حديثة وبسيطة'],['ريدكس — Readex Pro',"'Readex Pro',sans-serif",'خطوط حديثة وبسيطة'],['نوتو كوفي — Noto Kufi Arabic',"'Noto Kufi Arabic',sans-serif",'خطوط حديثة وبسيطة'],
 ['أميري — Amiri',"'Amiri',serif",'خطوط كلاسيكية'],['نوتو نسخ — Noto Naskh Arabic',"'Noto Naskh Arabic',serif",'خطوط كلاسيكية'],['شهرزاد — Scheherazade New',"'Scheherazade New',serif",'خطوط كلاسيكية'],['مركزي — Markazi Text',"'Markazi Text',serif",'خطوط كلاسيكية'],
 ['المسيري — El Messiri',"'El Messiri',sans-serif",'خطوط للعناوين والتصاميم'],['ريم كوفي — Reem Kufi',"'Reem Kufi',sans-serif",'خطوط للعناوين والتصاميم'],['لاله زار — Lalezar',"'Lalezar',sans-serif",'خطوط للعناوين والتصاميم'],['رقعة — Aref Ruqaa',"'Aref Ruqaa',serif",'خطوط للعناوين والتصاميم'],['تشانجا — Changa',"'Changa',sans-serif",'خطوط للعناوين والتصاميم'],['مرحي — Marhey',"'Marhey',sans-serif",'خطوط للعناوين والتصاميم']];
+const FP=(k,v,def,smp)=>(smp=String(smp).replace(/\s+/g,' ').trim(),smp=smp.length>14?smp.slice(0,13)+'…':smp,`<div class="fpk" role="radiogroup" aria-label="اختيار الخط"><button type="button" class="fpo" data-a="fnt" data-k="${k}" data-v="" aria-pressed="${!v}"><b>${esc(smp)}</b><small>${def}</small></button>${FONTS.map(([l,f])=>`<button type="button" class="fpo" data-a="fnt" data-k="${k}" data-v="${f}" aria-pressed="${v===f}"><b style="font-family:${f}">${esc(smp)}</b><small>${l.split(' — ')[0]}</small></button>`).join('')}</div>`);
 const FO=v=>[...new Set(FONTS.map(x=>x[2]))].map(g=>`<optgroup label="${g}">${FONTS.filter(x=>x[2]===g).map(([l,f])=>`<option value="${f}"${v===f?' selected':''}>${l}</option>`).join('')}</optgroup>`).join('');
 const TZ=['Asia/Riyadh','Asia/Dubai','Asia/Kuwait','Asia/Qatar','Asia/Bahrain','Africa/Cairo','Asia/Amman','Europe/London'];
 const SUG=['مع خالص الحب والامتنان','بحضوركم تكتمل فرحتنا','شاكرين لكم حسن تواصلكم','نسعد بمشاركتكم فرحتنا','جزاكم الله خيراً على حضوركم'];
@@ -1122,12 +1131,13 @@ const ST=[
 ${(d.hd||'t')==='t'?`<label>عنوان الحدث<textarea data-k="title" maxlength="150" rows="2" placeholder="${esc((E[d.ev]||E.dinner)[1])}">${esc(d.title)}</textarea></label><p class="hint">تقدر تكتب سطرين أو أكثر — اضغط Enter لسطر جديد.</p>`:''}
 ${d.hd==='m'?`<label>الحروف<input data-k="mono" maxlength="12" value="${esc(d.mono)}" placeholder="مثال: م &amp; ع"></label><p class="hint">اتركها فارغة وتنكتب تلقائياً أول حرف من اسم العروس والعريس.</p>`:''}
 ${d.hd==='i'?`<button class="up${d.himg?' has':''}" data-a="pick" data-u="himg"${d.himg?` style="background-image:url('${d.himg}');background-size:contain;background-repeat:no-repeat"`:''}><span data-ic="up"></span>${d.himg?'تغيير الصورة':'ارفع صورة (شعار، مونوجرام، رسمة…)'}</button><input type="file" accept="image/*" id="u-himg" data-up="himg" hidden><p class="hint">الأفضل PNG بخلفية شفافة.</p>${d.himg?'<button class="lk" data-a="rmhimg">إزالة الصورة</button>':''}`:''}
-<label>خط العنوان / الحروف<select data-k="tf"><option value="">اختر خطاً</option>${fo(d.tf)}</select></label>
+<div class="lb fpl">خط العنوان / الحروف</div>${FP('tf',d.tf,'الأصلي',d.title||'حفل الزفاف')}
 <div class="pvb" id="pv-t"></div>
 <div class="lb">نوع الدعوة</div>
 <div class="two"><button class="op ev gl" data-m="c" aria-pressed="${d.mode==='c'}">زوجين 💑</button><button class="op ev gl" data-m="s" aria-pressed="${d.mode!=='c'}">فردي 🧑</button></div>
 ${names}
-<label>خط الأسماء<select data-k="nf"><option value="">اختر خطاً</option>${fo(d.nf)}</select></label>
+${tp().cdt?`<div class="lb">مكان الأسماء في الكرت</div><div class="two"><button class="op ev gl" data-a="npos" data-v="t" aria-pressed="${(d.npos||tp().npos||'t')==='t'}">⬆️ أعلى الكرت</button><button class="op ev gl" data-a="npos" data-v="b" aria-pressed="${(d.npos||tp().npos||'t')==='b'}">⬇️ آخر الكرت</button></div>`:''}
+<div class="lb fpl">خط الأسماء</div>${FP('nf',d.nf,'الأصلي',d.names||'منى & عمر')}
 <div class="pvb g" id="pv-n"></div>
 <div class="imgc"><div class="top"><div><b>🖼️ شعار / صورة الاسم</b><p class="hint">استبدل الاسم بصورة في القسم الأول.</p></div><button class="sw2" role="switch" aria-checked="${!!d.useImg}" aria-label="شعار / صورة الاسم" data-a="timg"></button></div>${d.useImg?`<button class="up${d.nimg?' has':''}" data-a="pick" data-u="nimg"${d.nimg?` style="background-image:url('${d.nimg}');background-size:contain;background-repeat:no-repeat"`:''}><span data-ic="up"></span>${d.nimg?'تغيير الصورة':'ارفع الشعار أو صورة الاسم'}</button><input type="file" accept="image/*" id="u-nimg" data-up="nimg" hidden>`:''}</div>
 <label>📅 تاريخ ووقت الحدث *<input type="datetime-local" data-dtl="1" value="${d.date}T${d.time}"></label>
@@ -1143,7 +1153,8 @@ ${names}
 <div class="imgc" style="margin-top:0"><div class="top"><div><b>إظهار أسماء العائلات</b><p class="hint">فعّله إذا تبي تكتب أسماء العائلات وتظهر في الدعوة.</p></div><button class="sw2" role="switch" aria-checked="${famOn(d)}" aria-label="إظهار أسماء العائلات" data-a="hf"></button></div></div>
 ${famOn(d)?`<div class="two" style="margin-top:14px"><label>اسم العائلة (الأول)<input data-k="fam1" maxlength="24" value="${esc(d.fam1)}" placeholder="آل راشد"></label><label>اسم العائلة (الثاني)<input data-k="fam2" maxlength="24" value="${esc(d.fam2)}" placeholder="آل مهنا"></label></div>
 <div class="lb">خط أسماء العائلات</div>
-<div class="tzr"><select data-k="ff" aria-label="خط أسماء العائلات"><option value="">اختر خطاً</option>${fo(d.ff)}</select><select data-k="fs" aria-label="حجم الخط" style="width:90px">${[14,16,18,20,24,28,32].map(n=>`<option${(+d.fs||18)===n?' selected':''}>${n}</option>`).join('')}</select></div>
+${FP('ff',d.ff,'الأصلي',[d.fam1,d.fam2].filter(Boolean).join(' & ')||'آل راشد & آل مهنا')}
+<div class="tzr"><select data-k="fs" aria-label="حجم الخط" style="width:90px">${[14,16,18,20,24,28,32].map(n=>`<option${(+d.fs||18)===n?' selected':''}>${n}</option>`).join('')}</select></div>
 <div class="pvb" id="pv-f"></div>`:''}
 <div class="lb">نص الدعوة</div>
 <div class="tzr"><div class="seg">${al('right','M4 6h16M10 12h10M6 18h14')}${al('center','M4 6h16M7 12h10M5 18h14')}${al('left','M4 6h16M4 12h10M4 18h14')}</div><select data-k="tsz" aria-label="حجم الخط" style="width:90px">${[12,14,15,16,18,20,22,24].map(n=>`<option${(+d.tsz||15)===n?' selected':''}>${n}</option>`).join('')}</select></div>
@@ -1247,8 +1258,8 @@ ${d.qe?`<button class="trybtn" data-a="qtry">✨ جرّب كيف يستقبل ض
 <div class="imgc"><div class="lb">🧰 شريط الأدوات السفلي</div>${col('ic','◈','لون الأيقونات','#ffffff')}${col('tt','Aa','لون كلمات الأيقونات','#ffffff')}${col('cc','📷','لون زر الكاميرا','#C9A24B')}${col('tbg','▭','لون خلفية الشريط','#ffffff')}</div>
 <div class="imgc"><div class="lb">📅 شكل التقويم</div><div class="two" style="grid-template-columns:repeat(5,1fr)">${cs.map(([v,l])=>`<button class="op ev gl" data-a="cals" data-v="${v}" aria-pressed="${(d.cals||(tp().bgt?'5':'1'))===v}">${l}</button>`).join('')}</div>${col('cac','🎨','لون التقويم','#B8862B')}<p class="hint">الشكل يظهر في صفحة الموعد داخل الدعوة — مرّر المعاينة للأسفل لتشوفه.</p></div>`}},
 {t:'إعدادات إضافية',q:'اقتربنا من النهاية! تفضيلات أخيرة؟ 🎨',b:()=>{const d=S.d,fo=FO;
-  return `<div class="imgc" style="margin-top:0"><label style="margin:0">خط النص العام<select data-k="gf"><option value="">افتراضي (حسب القالب)</option>${fo(d.gf)}</select></label><div class="pvb" id="pv-g"></div>
-<label>خط اسم الظرف<select data-k="ef"><option value="">افتراضي</option>${fo(d.ef)}</select></label><div class="pvb g" id="pv-e"></div>
+  return `<div class="imgc" style="margin-top:0"><div class="lb fpl" style="margin-top:0">خط النص العام</div>${FP('gf',d.gf,'حسب القالب','أنتم مدعوون')}<div class="pvb" id="pv-g"></div>
+<div class="lb fpl">خط اسم الظرف</div>${FP('ef',d.ef,'افتراضي',d.names||'منى & عمر')}<div class="pvb g" id="pv-e"></div>
 <div class="rowt"><div><span>عرض الظرف عند فتح الدعوة</span><small>تظهر دائرة بأسماء العروسين ويضغط الضيف لفتح الدعوة</small></div><button class="sw2" role="switch" aria-checked="${d.env!==false}" aria-label="عرض الظرف عند فتح الدعوة" data-a="tgo" data-t="env"></button></div>
 <div class="rowt"><div><span>توقيع «صُمّمت هذه الدعوة بواسطة»</span><small>يظهر في آخر الدعوة</small></div><button class="sw2" role="switch" aria-checked="${d.by!==false}" aria-label="توقيع صُمّمت هذه الدعوة بواسطة" data-a="tgo" data-t="by"></button></div>
 <label>اسم الموقّع (اختياري)<input type="text" data-k="byn" maxlength="40" value="${esc(d.byn)}" placeholder="اتركه فارغاً لعرض «دعواتي»"></label></div>`}},
@@ -1310,7 +1321,7 @@ $('#wz').addEventListener('click',async e=>{
   else if(a==='pick')$('#u-'+b.dataset.u).click();
   else if(a==='rmpg'){S.d.bgs[cp]='';draw(true)}
   else if(a==='rmseal'){S.d.seal='';draw(true)}
-  else if(a==='lat'){S.d.lat=!(S.d.lat!==undefined?!!S.d.lat:!!tp().bgt);draw(true)}else if(a==='orn'){S.d.orn=!(S.d.orn===undefined?!tp().bgt:S.d.orn);draw(true)}else if(a==='gls'){S.d.gls=!(S.d.gls===undefined?!!tp().gls:S.d.gls);draw(true)}else if(a==='cals'){S.d.cals=b.dataset.v;draw(true)}else if(a==='clr'){S.d[b.dataset.c]='';draw(true)}
+  else if(a==='lat'){S.d.lat=!(S.d.lat!==undefined?!!S.d.lat:!!tp().bgt);draw(true)}else if(a==='orn'){S.d.orn=!(S.d.orn===undefined?!tp().bgt:S.d.orn);draw(true)}else if(a==='fnt'){const k=b.dataset.k;S.d[k]=b.dataset.v;b.parentElement.querySelectorAll('.fpo').forEach(x=>x.setAttribute('aria-pressed',x===b));pv();clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),150)}else if(a==='npos'){S.d.npos=b.dataset.v;draw(true)}else if(a==='gls'){S.d.gls=!(S.d.gls===undefined?!!tp().gls:S.d.gls);draw(true)}else if(a==='cals'){S.d.cals=b.dataset.v;draw(true)}else if(a==='clr'){S.d[b.dataset.c]='';draw(true)}
   else if(a==='sflt'){sf=!sf;panel()}
   else if(a==='rmart'){(S.d.myArt||[]).splice(+b.dataset.i,1);if(/^u/.test(S.d.sg||''))S.d.sg='';draw(true)}
   else if(a==='rmg'){S.d.gallery.splice(+b.dataset.i,1);draw(true)}
