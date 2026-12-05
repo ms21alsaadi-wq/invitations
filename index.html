@@ -950,11 +950,13 @@ function inv(d,t){
   return `<div class="inv${cu?' cu':''}${t.story?' story':''}${t.envt?' envt':''}${t.bgt?' bgt':''}${(d.gls===undefined?!!t.gls:d.gls)?' gls':''}" style="--ga:${(d.gla??35)/100};--gb:${d.glb??10}px;--b1:${t.b[0]};--b2:${t.b[1]};--ink:${d.tc||t.ink};--ac:${d.tc2||t.ac};font-family:${d.gf||t.f}"><canvas></canvas><div class="pgs">${pages}</div>${au}${tb}${sheet}${d.hc?'':gal}${sl}</div>`;
 }
 function mount(el,d,t,still){
+  const op=still&&el.querySelector('.pgs'),os=op?op.scrollTop:0;
   el.innerHTML=inv(d,t);
   const c=el.firstElementChild;if(still)c.classList.add('still');c._wait=!still&&!!c.querySelector('.sl.env');
   if(t.fx!=='none')fx(c.querySelector('canvas'),t.fx,d.tc2||t.ac);
   const sp=c.querySelector('.pgs'),dg=c.querySelectorAll('.dg u'),pgs=c.querySelectorAll('.pg');
   if(dg[0])dg[0].classList.add('on');
+  if(os){sp.style.scrollBehavior='auto';sp.scrollTop=os;sp.style.scrollBehavior='';const k=Math.round(sp.scrollTop/sp.clientHeight);dg.forEach((u,i)=>u.classList.toggle('on',i===k))}
   sp.addEventListener('scroll',()=>{const k=Math.round(sp.scrollTop/sp.clientHeight);dg.forEach((u,i)=>u.classList.toggle('on',i===k))});
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!(c._wait&&x.target===pgs[0]))x.target.classList.add('vis')}),{root:sp,threshold:0,rootMargin:'0px 0px -8% 0px'});pgs.forEach(g=>io.observe(g))}else pgs.forEach(g=>g.classList.add('vis'));
   if(!still&&!RM){let hold=Date.now()+3000,pos=0,last=performance.now();const step=now=>{if(!c.isConnected)return;const dt=Math.min(64,now-last);last=now;if(c._wait)hold=Date.now()+4500;const m=sp.scrollHeight-sp.clientHeight;if(Math.abs(sp.scrollTop-pos)>2){pos=sp.scrollTop;hold=Date.now()+4000}else if(Date.now()>hold&&pos<m){pos=Math.min(m,pos+dt*.03);sp.scrollTop=pos}requestAnimationFrame(step)};requestAnimationFrame(step)}
