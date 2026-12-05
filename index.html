@@ -551,7 +551,9 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .inv .in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:16px 30px}
 .inv .pg.first .in{padding:36px 30px 116px}.inv .pg.last .in{padding-bottom:24px}
 .inv .pgs>.tb{position:sticky;top:auto;left:auto;right:auto;bottom:12px;flex:none;margin:12px}
-.inv.bgt .pgs{background:var(--eb,transparent)}.inv .pg.sec+.pg.sec .in{padding-top:4px}
+.inv.bgt .pgs{background:var(--eb,transparent)}
+.inv.bgt .pgs>.tb{margin-top:calc(8px - var(--tbo,0)*100cqw/864)}
+.inv.bgt .pgs>.tb:has(.cam){margin-top:calc(34px - var(--tbo,0)*100cqw/864)}.inv .pg.sec+.pg.sec .in{padding-top:4px}
 .inv .in>*{margin:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.24s + .15s)}
 .inv.still .in>*{animation:none}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -782,7 +784,7 @@ const T=[
 {n:'قصة العمر',b:['#D3EAE8','#B5D6D5'],ink:'#1E3A3F',ac:'#3F7479',f:'Amiri,serif',fx:'hearts',ev:'wedding',names:'نوف وعبدالعزيز',story:'teal'},
 {n:'قصة العمر · رملي',b:['#FBEBD3','#F0D0A8'],ink:'#4A2E20',ac:'#B0713F',f:'Amiri,serif',fx:'petals',ev:'wedding',names:'العنود وماجد',story:'sand'},
 {n:'ظرف الدعوة',b:['#F6EFDD','#E9DDC2'],ink:'#5A4326',ac:'#8B1E2B',f:'Amiri,serif',fx:'none',ev:'wedding',names:'ليلى وعمر',envt:1},
-{n:'منى وعمر',b:['#FBEEE9','#F6DDD6'],eb:'#FBF1EB',ink:'#6A3B45',ac:'#B8862B',f:'Amiri,serif',fx:'petals',ev:'wedding',names:'منى وعمر',bgt:1,bgs:MUB,pin:MUPIN,cal:'mo',heart:MUH,cdt:1,mono:MUL,gls:1,npos:'b',dk:1,bnd:MUBND}
+{n:'منى وعمر',b:['#FBEEE9','#F6DDD6'],eb:'#FBF1EB',tbo:58,ink:'#6A3B45',ac:'#B8862B',f:'Amiri,serif',fx:'petals',ev:'wedding',names:'منى وعمر',bgt:1,bgs:MUB,pin:MUPIN,cal:'mo',heart:MUH,cdt:1,mono:MUL,gls:1,npos:'b',dk:1,bnd:MUBND}
 ];
 /* ===== قصة العمر: مشاهد مرسومة بالفرشاة ===== */
 const STORY={
@@ -1107,7 +1109,7 @@ function inv(d,t){
   if(by&&!t.bgt)cs.push(byH);
   const SP=t.story?STORY[t.story]:null,sck=i=>np<2?0:Math.round(i*4/(np-1));
   const pages=Array.from({length:np},(_,i)=>`<div class="pg${i?' sec':' first vis'}${i===np-1?' last':''}${cs[i]?'':' em'}"${pg(i)}>${i===0||i===np-1?FLW:''}${cs[i]?`<div class="in">${cs[i]}</div>`:''}${i===np-1&&by&&t.bgt?byH.replace('class="byb"','class="byb byz"'):''}${SP?storySvg(sck(i),SP):''}</div>`).join('');
-  return `<div class="inv${cu?' cu':''}${t.story?' story':''}${t.envt?' envt':''}${t.bgt?' bgt':''}${(d.gls===undefined?!!t.gls:d.gls)?' gls':''}" style="${t.eb?`--eb:${t.eb};`:''}--ga:${(d.gla??35)/100};--gb:${d.glb??10}px;--cg:${Math.min(48,Math.max(6,+(d.cgp??18)||18))}px;--b1:${t.b[0]};--b2:${t.b[1]};--ink:${d.tc||t.ink};--ac:${d.tc2||t.ac};font-family:${d.gf||t.f}"><canvas></canvas><div class="pgs">${pages}${tb}</div>${au}${sheet}${d.hc?'':gal}${sl}</div>`;
+  return `<div class="inv${cu?' cu':''}${t.story?' story':''}${t.envt?' envt':''}${t.bgt?' bgt':''}${(d.gls===undefined?!!t.gls:d.gls)?' gls':''}" style="${t.eb?`--eb:${t.eb};`:''}${t.tbo?`--tbo:${t.tbo};`:''}--ga:${(d.gla??35)/100};--gb:${d.glb??10}px;--cg:${Math.min(48,Math.max(6,+(d.cgp??18)||18))}px;--b1:${t.b[0]};--b2:${t.b[1]};--ink:${d.tc||t.ink};--ac:${d.tc2||t.ac};font-family:${d.gf||t.f}"><canvas></canvas><div class="pgs">${pages}${tb}</div>${au}${sheet}${d.hc?'':gal}${sl}</div>`;
 }
 function mount(el,d,t,still){
   const op=still&&el.querySelector('.pgs'),os=op?op.scrollTop:0;
