@@ -584,9 +584,42 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .inv .vbox .vn+.vn{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:10px;align-self:stretch}
 .inv .vn{display:grid;gap:2px;justify-items:center;font-size:16px}.inv .vn small{font-size:13px;opacity:.85}
 .inv a.mp{color:var(--ac);font-size:14px}
-.inv .cd{display:grid;grid-template-columns:repeat(4,56px);gap:8px;direction:rtl}
-.inv .cd div{border:1px solid var(--ac);border-radius:10px;padding:5px 0;line-height:1.2}
-.inv .cd strong{display:block;font-size:20px}.inv .cd small{font-size:11px;opacity:.8}
+/* countdown */
+.cdw{--cdc:var(--ac,#B8862B);--cz:1;display:flex;flex-direction:column;align-items:center;gap:calc(12px*var(--cz));text-align:center;box-sizing:border-box}
+.cdw .cdl{margin:0;font-size:calc(17px*var(--cz));opacity:.9;white-space:pre-line}
+.cdw .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(8px*var(--cz));direction:rtl;width:min(100%,calc(290px*var(--cz)));margin:0 auto;line-height:1.2}
+.cdw .u{position:relative;min-width:0;display:grid;justify-items:center;align-content:center}
+.cdw .u strong{display:block;font-size:calc(21px*var(--cz));font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.cdw .u small{display:block;font-size:calc(11px*var(--cz));opacity:.8;margin-top:calc(2px*var(--cz));white-space:nowrap}
+.cdw .cdz{grid-column:1/-1;padding:8px;font-size:calc(18px*var(--cz))}
+.cdw.cs-box .u{border:1px solid var(--cdc);border-radius:calc(12px*var(--cz));padding:calc(7px*var(--cz)) 0}
+.cdw.cs-soft .u{background:color-mix(in srgb,var(--cdc) 16%,transparent);border-radius:calc(16px*var(--cz));padding:calc(9px*var(--cz)) 0}
+.cdw.cs-soft .u strong{color:var(--cdc)}
+.cdw.cs-ring .u{aspect-ratio:1}
+.cdw.cs-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.cdw.cs-ring circle{fill:none;stroke:var(--cdc);stroke-width:2.2;opacity:.22}
+.cdw.cs-ring circle.pr{opacity:1;stroke-linecap:round;transition:stroke-dasharray .5s}
+.cdw.cs-ring .u strong{font-size:calc(18px*var(--cz))}
+.cdw.cs-ring .u small{font-size:calc(9.5px*var(--cz));margin-top:0}
+.cdw.cs-flip .cd{gap:calc(7px*var(--cz))}
+.cdw.cs-flip .u{gap:calc(5px*var(--cz))}
+.cdw.cs-flip .u strong{position:relative;justify-self:stretch;box-sizing:border-box;padding:calc(9px*var(--cz)) 0;border-radius:calc(9px*var(--cz));background:var(--cdc);color:#fff;font-size:calc(24px*var(--cz));box-shadow:0 calc(5px*var(--cz)) calc(12px*var(--cz)) rgba(0,0,0,.16);overflow:hidden}
+.cdw.cs-flip .u strong::before{content:"";position:absolute;inset:0 0 50% 0;background:rgba(255,255,255,.12)}
+.cdw.cs-flip .u strong::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.22)}
+.cdw.cs-flip .u small{margin:0}
+.cdw.cs-flip .u.cdfp strong{animation:cdfl .45s cubic-bezier(.3,.7,.4,1)}
+@keyframes cdfl{0%{transform:perspective(160px) rotateX(-80deg);filter:brightness(.8)}100%{transform:none}}
+.cdw.cs-line .cd{gap:0;width:min(100%,calc(300px*var(--cz)))}
+.cdw.cs-line .u strong{font-size:calc(32px*var(--cz));font-weight:300;color:var(--cdc);line-height:1.1}
+.cdw.cs-line .u:not(:last-child)::after{content:":";position:absolute;left:0;top:0;transform:translateX(-50%);font-size:calc(28px*var(--cz));line-height:1.1;color:var(--cdc);opacity:.7}
+.cdw.cs-hero .cd{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,calc(230px*var(--cz)));row-gap:calc(8px*var(--cz))}
+.cdw.cs-hero .u:first-child{grid-column:1/-1;width:70%;padding-bottom:calc(8px*var(--cz));border-bottom:1px solid color-mix(in srgb,var(--cdc) 45%,transparent)}
+.cdw.cs-hero .u:first-child strong{font-size:calc(60px*var(--cz));line-height:1;color:var(--cdc)}
+.cdw.cs-hero .u:first-child small{font-size:calc(15px*var(--cz))}
+.cdw.cs-hero .u:not(:first-child) strong{font-size:calc(19px*var(--cz));font-weight:500}
+.cdo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.cdo .op{display:grid;justify-items:center;align-content:center;gap:8px;min-height:84px;padding:10px 6px;font-size:12px}
+.cdo .cdw{--cz:.4;width:100%;pointer-events:none}
 .inv .rs{font:700 16px inherit;font-family:inherit;background:var(--ac);color:var(--b1);border:0;border-radius:999px;padding:11px 30px;cursor:pointer}
 .inv .rs.ok{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
 @media (max-width:860px){.hero,.studio{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.wz{grid-template-columns:1fr}.wz .stage{order:-1}.opts{grid-template-columns:repeat(2,1fr)}}
@@ -978,9 +1011,18 @@ function calH(d,dt,ds,ts,vs,t,lt){
     return `<div class="calm" style="--i:0${d.cac?`;--cc:${d.cac}`:''}"><div class="mh"><b class="mm">${mo}</b><span class="my">${lt?y:yr}</span></div><div class="wk">${['SUN','MON','TUE','WED','THU','FRI','SAT'].map(x=>`<b>${x}</b>`).join('')}</div><div class="gd">${g}</div><div class="ft"><span>${wd}</span><i></i><span>${ts}</span></div>${d.hj&&ds?`<small class="hj2">${esc(ds)}</small>`:''}<button class="svd svd2" data-s="${st}" data-ti="${esc(d.title||d.names||'دعوة')}" data-nm="${esc(d.names||'')}" data-lo="${esc(v0)}">${ic}<span>احفظ الموعد</span></button></div>`}
   return `<div class="calc s${cl}" style="--i:0${d.cac?`;--cc:${d.cac}`:''}"><div class="cl1"><div class="cm">${mo} ${yr}</div><div class="cdn">${dn}</div></div><div class="cl2"><div class="cwd">${wd}</div><div class="cti">${ts}</div>${d.hj&&ds?`<small class="chj">${esc(ds)}</small>`:''}</div><button class="svd" data-s="${st}" data-ti="${esc(d.title||d.names||'دعوة')}" data-nm="${esc(d.names||'')}" data-lo="${esc(v0)}">📅 احفظ الموعد</button></div>`;
 }
+var CDS=[['box','مربعات'],['soft','ناعم'],['ring','دوائر'],['flip','بطاقات قلّابة'],['line','أرقام رفيعة'],['hero','الأيام بارزة']],CDU=[[86400,'يوم'],[3600,'ساعة'],[60,'دقيقة'],[1,'ثانية']],CDM=[365,24,60,60];
+function cdF(st,i,q){return st==='flip'||st==='line'||(st==='hero'&&i)?String(q).padStart(2,'0'):String(q)}
+function cdR(i,q){return (Math.min(1,q/CDM[i])*100).toFixed(2)+' 100'}
+function cdIn(st,qs){return CDU.map(([,l],i)=>`<div class="u">${st==='ring'?`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><circle class="pr" cx="22" cy="22" r="20" pathLength="100" stroke-dasharray="${cdR(i,qs[i])}"/></svg>`:''}<strong>${cdF(st,i,qs[i])}</strong><small>${l}</small></div>`).join('')}
+function cdSt(d){return CDS.some(x=>x[0]===d.cdS)?d.cdS:'box'}
+function cdPos(d,t){return ['cal','end','off'].includes(d.cdP)?d.cdP:(t.cdt?'cal':'end')}
+function cdH(d,i){const st=cdSt(d),z=Math.min(130,Math.max(70,+(d.cdZ??100)||100))/100,c=/^#[0-9a-f]{6}$/i.test(d.cdC||'')?d.cdC:'';
+  return `<div class="cdw cs-${st}" style="--i:${i};--cz:${z}${c?`;--cdc:${c}`:''}">${d.cdLo===false?'':`<p class="cdl">${esc(d.cdL||'باقٍ على الموعد')}</p>`}<div class="cd" data-s="${st}" data-t="${tzT(d.date,d.time||'00:00',d.tz||'Asia/Riyadh')}"></div></div>`}
 function inv(d,t){
   const e=E[d.ev]||E.dinner,dt=new Date(d.date+'T'+(d.time||'00:00')),ok=!isNaN(dt);
   const lt=d.lat!==undefined?!!d.lat:!!t.bgt,nu=lt?'-nu-latn':'';
+  const cdP=cdPos(d,t),cdX=i=>cdP==='off'||!ok?'':cdH(d,i);
   const ds=ok?dt.toLocaleDateString((d.hj?'ar-SA-u-ca-islamic-umalqura':'ar-SA-u-ca-gregory')+nu,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
   const ts=ok?dt.toLocaleTimeString('ar-SA'+(lt?'-u-nu-latn':''),{hour:'numeric',minute:'2-digit'}):'';
   const mp=/^https?:\/\//i.test(d.map||'')?`<a class="mp" href="${esc(d.map)}" target="_blank" rel="noopener" style="--i:2">الموقع على الخريطة</a>`:'';
@@ -1006,7 +1048,7 @@ function inv(d,t){
   const pmH=`<div class="prg pm${pmb.length>220?' dn':''}" style="--i:0"><h3>${esc(d.pmT||'رسالة شخصية')}</h3><p class="pb">${esc(pmb)}</p>${d.pmS?`<p class="ps">${esc(d.pmS)}</p>`:''}</div>`;
   const by=d.by!==false,byn=(d.byn||'').trim().slice(0,40),site=location.origin+location.pathname.replace(/index\.html$/,'');
   const byH=`<div class="byb" style="--i:0"><small>صُمّمت هذه الدعوة بواسطة</small>${byn?`<b>${esc(byn)}</b>`:`<a href="${esc(site)}" target="_blank" rel="noopener">دعواتي</a>`}</div>`;
-  const L=[0,1,2,3,4].filter(i=>bg[i]).pop(),np=Math.max(3+(by?1:0)+(prog.length?1:0)+(rl.length?1:0)+(dcs.length?1:0)+(hs.length?1:0)+(gp0.length?1:0)+(pmb?1:0),(L===undefined?-1:L)+1);
+  const L=[0,1,2,3,4].filter(i=>bg[i]).pop(),np=Math.max((cdP==='end'?3:2)+(by?1:0)+(prog.length?1:0)+(rl.length?1:0)+(dcs.length?1:0)+(hs.length?1:0)+(gp0.length?1:0)+(pmb?1:0),(L===undefined?-1:L)+1);
   const sv=q=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${q}</svg>`;
   const I={tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',mus:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',pin:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',hrt:'<path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8C9.5 8 8 7 8 5.5S9.5 3 12 8c2.5-5 4-3.5 4-2.5S14.5 8 12 8z"/>'};
   const ti=(k,lab,ic)=>`<button class="ti" data-sh="${k}"><i>${sv(I[ic])}</i><small>${lab}</small></button>`;
@@ -1044,14 +1086,16 @@ function inv(d,t){
   const cvT=`${topH(d,e)}${nmB?'':nmH}${fam?`<p class="fam" style="--i:3;font-family:${d.ff||'inherit'};font-size:${d.fs||18}px">${esc(fam)}</p>`:''}<div class="ms" style="--i:4;text-align:${d.ta||'center'};font-size:${d.tsz||15}px;letter-spacing:${d.tls||0}px;word-spacing:${(d.tls||0)*3}px;line-height:${d.tlh||1.6};--pp:${d.tps||0}px">${msgHtml(d)}</div>${nmB?nmH:''}`;
   const cs=[`${(d.orn===undefined?!t.bgt:d.orn)?'<div class="orn"></div>':''}${artH}${t.mono?monoH(d,t):''}${t.cdt?cdtH(d):cvT}`,
   (()=>{const pinH=pnH(d,t,fm),calX=ok?calH(d,dt,ds,ts,vs,t,lt):`<div class="wh" style="--i:0"><b>${ds}</b><span>${ts}</span></div>`;
-    return t.cdt?`<div class="cvm" style="--i:0">${dkH(d,t)}${cvT}</div>${pinH||vh?`<div class="vbox" style="--i:1">${pinH}${vh}</div>`:''}${calX}`:`${dkH(d,t)}${calX}${pinH}${vh}`})(),
-  `<p class="pre" style="--i:0">باقٍ على الموعد</p><div class="cd" style="--i:1" data-t="${ok?tzT(d.date,d.time||'00:00',d.tz||'Asia/Riyadh'):''}"></div>${d.rsOn===false?'':'<button class="rs" style="--i:2">تأكيد الحضور</button>'}`];
+    const cdC=cdP==='cal'?cdX(2):'';
+    return t.cdt?`<div class="cvm" style="--i:0">${dkH(d,t)}${cvT}</div>${pinH||vh?`<div class="vbox" style="--i:1">${pinH}${vh}</div>`:''}${calX}${cdC}`:`${dkH(d,t)}${calX}${cdC}${pinH}${vh}`})(),
+  cdP==='end'?`${cdX(0)}${d.rsOn===false?'':'<button class="rs" style="--i:2">تأكيد الحضور</button>'}`:null];
   if(prog.length)cs.splice(2,0,progH);
   if(rl.length)cs.splice(cs.length-1,0,rulesH);
   if(dcs.length)cs.splice(cs.length-1,0,dcH);
   if(hs.length)cs.splice(cs.length-1,0,hotelsH);
   if(gp0.length)cs.splice(cs.length-1,0,galH);
   if(pmb)cs.splice(cs.length-1,0,pmH);
+  if(cs[cs.length-1]===null)cs.pop();
   if(by)cs.push(byH);
   const SP=t.story?STORY[t.story]:null,sck=i=>np<2?0:Math.round(i*4/(np-1));
   const pages=Array.from({length:np},(_,i)=>`<div class="pg${i?' sec':' first vis'}${i===np-1?' last':''}${cs[i]?'':' em'}"${pg(i)}>${i===0||i===np-1?FLW:''}${cs[i]?`<div class="in">${cs[i]}</div>`:''}${SP?storySvg(sck(i),SP):''}</div>`).join('');
@@ -1075,12 +1119,16 @@ function mount(el,d,t,still){
   tick();
 }
 function tick(){
-  document.querySelectorAll('.cd').forEach(el=>{
-    const t=+el.dataset.t;if(!t){el.textContent='';return}
+  document.querySelectorAll('.inv .cd').forEach(el=>{
+    const t=+el.dataset.t;if(!t){el.textContent='';el._b=0;return}
     let s=Math.max(0,Math.floor((t-Date.now())/1000));
-    if(!s){el.innerHTML='<div style="grid-column:1/-1;padding:8px">حان الموعد</div>';return}
-    const v=[[86400,'يوم'],[3600,'ساعة'],[60,'دقيقة'],[1,'ثانية']].map(([n,l])=>{const q=Math.floor(s/n);s-=q*n;return `<div><strong>${q}</strong><small>${l}</small></div>`});
-    el.innerHTML=v.join('');
+    if(!s){if(el._b!==2){el.innerHTML='<div class="cdz">حان الموعد</div>';el._b=2}return}
+    const st=el.dataset.s||'box',qs=CDU.map(([n])=>{const q=Math.floor(s/n);s-=q*n;return q});
+    if(el._b!==1){el.innerHTML=cdIn(st,qs);el._b=1;return}
+    const us=el.children;
+    qs.forEach((q,i)=>{const u=us[i];if(!u)return;const b=u.querySelector('strong'),v=cdF(st,i,q);if(b.textContent===v)return;b.textContent=v;
+      if(st==='flip'){u.classList.remove('cdfp');void u.offsetWidth;u.classList.add('cdfp')}
+      if(st==='ring')u.querySelector('.pr').setAttribute('stroke-dasharray',cdR(i,q))});
   });
 }
 setInterval(tick,1000);
@@ -1365,7 +1413,8 @@ ${d.qe?`<button class="trybtn" data-a="qtry">✨ جرّب كيف يستقبل ض
   return `<div class="imgc" style="margin-top:0"><div class="lb">🔤 ألوان الخطوط</div>${col('tc','Aa','لون النص الأساسي','#ffffff')}${col('tc2','¶','لون التمييز (العناوين والتفاصيل)','#d4af37')}<p class="hint">اترك الخانة فارغة لاستخدام ألوان القالب الأصلية.</p><div class="rowt"><div><span>أرقام إنجليزية (123)</span><small>التاريخ والوقت بالأرقام الإنجليزية بدل العربية</small></div><button class="sw2" role="switch" aria-checked="${d.lat!==undefined?!!d.lat:!!tp().bgt}" aria-label="أرقام إنجليزية" data-a="lat"></button></div><div class="rowt"><div><span>الخط الزخرفي فوق العنوان</span><small>الخط القصير الملوّن أعلى الصفحة الأولى</small></div><button class="sw2" role="switch" aria-checked="${d.orn===undefined?!tp().bgt:d.orn}" aria-label="الخط الزخرفي فوق العنوان" data-a="orn"></button></div></div>
 <div class="imgc"><div class="lb">🪟 كروت الزجاج</div><div class="rowt"><div><span>المعلومات داخل كروت زجاج</span><small>كل قسم في صفحات الدعوة يظهر داخل كرت زجاجي شفاف</small></div><button class="sw2" role="switch" aria-checked="${d.gls===undefined?!!tp().gls:!!d.gls}" aria-label="كروت الزجاج" data-a="gls"></button></div>${(d.gls===undefined?!!tp().gls:d.gls)?`<label class="rg">الشفافية (كل ما قلّ الرقم زادت الشفافية)<input type="range" dir="ltr" min="0" max="100" step="5" data-k="gla" value="${d.gla??35}" aria-label="شفافية الكروت"></label><label class="rg">ضبابية الخلفية خلف الكرت<input type="range" dir="ltr" min="0" max="24" step="1" data-k="glb" value="${d.glb??10}" aria-label="ضبابية الكروت"></label>`:''}</div>
 <div class="imgc"><div class="lb">🧰 شريط الأدوات السفلي</div>${col('ic','◈','لون الأيقونات','#ffffff')}${col('tt','Aa','لون كلمات الأيقونات','#ffffff')}${col('cc','📷','لون زر الكاميرا','#C9A24B')}${col('tbg','▭','لون خلفية الشريط','#ffffff')}</div>
-<div class="imgc"><div class="lb">📅 شكل التقويم</div><div class="two" style="grid-template-columns:repeat(5,1fr)">${cs.map(([v,l])=>`<button class="op ev gl" data-a="cals" data-v="${v}" aria-pressed="${(d.cals||(tp().bgt?'5':'1'))===v}">${l}</button>`).join('')}</div>${col('cac','🎨','لون التقويم','#B8862B')}<p class="hint">الشكل يظهر في صفحة الموعد داخل الدعوة — مرّر المعاينة للأسفل لتشوفه.</p></div>`}},
+<div class="imgc"><div class="lb">📅 شكل التقويم</div><div class="two" style="grid-template-columns:repeat(5,1fr)">${cs.map(([v,l])=>`<button class="op ev gl" data-a="cals" data-v="${v}" aria-pressed="${(d.cals||(tp().bgt?'5':'1'))===v}">${l}</button>`).join('')}</div>${col('cac','🎨','لون التقويم','#B8862B')}<p class="hint">الشكل يظهر في صفحة الموعد داخل الدعوة — مرّر المعاينة للأسفل لتشوفه.</p></div>
+${(()=>{const cp=cdPos(d,tp()),cst=cdSt(d),pc=/^#[0-9a-f]{6}$/i.test(d.cdC||'')?d.cdC:(d.tc2||tp().ac||'#B8862B');return `<div class="imgc"><div class="lb">⏳ العد التنازلي</div><div class="two" style="grid-template-columns:repeat(3,1fr)">${[['cal','تحت التقويم'],['end','صفحة مستقلة'],['off','إخفاء']].map(([v,l])=>`<button class="op ev gl" data-a="cdp" data-v="${v}" aria-pressed="${cp===v}">${l}</button>`).join('')}</div>${cp==='off'?'':`<div class="top" style="margin-top:14px"><div><b>العنوان</b><p class="hint">يظهر فوق العداد</p></div><button class="sw2" role="switch" aria-checked="${d.cdLo!==false}" aria-label="إظهار عنوان العد التنازلي" data-a="cdlo"></button></div>${d.cdLo!==false?`<input data-k="cdL" maxlength="40" value="${esc(d.cdL||'')}" placeholder="باقٍ على الموعد" aria-label="عنوان العد التنازلي" style="margin-top:10px">`:''}<div class="lb" style="margin-top:16px">شكل العداد</div><div class="cdo">${CDS.map(([v,l])=>`<button class="op ev gl" data-a="cds" data-v="${v}" aria-pressed="${cst===v}"><div class="cdw cs-${v}" style="--cdc:${pc}"><div class="cd">${cdIn(v,[12,8,45,30])}</div></div><span>${l}</span></button>`).join('')}</div><label class="rg">حجم العداد<input type="range" dir="ltr" min="70" max="130" step="5" data-k="cdZ" value="${d.cdZ??100}" aria-label="حجم العد التنازلي"></label>${col('cdC','🎨','لون العداد','#B8862B')}`}</div>`})()}`}},
 {t:'إعدادات إضافية',q:'اقتربنا من النهاية! تفضيلات أخيرة؟ 🎨',b:()=>{const d=S.d,fo=FO;
   return `<div class="imgc" style="margin-top:0"><label style="margin:0">خط النص العام<select data-k="gf"><option value="">افتراضي (حسب القالب)</option>${FO(d.gf)}</select></label><div class="pvb" id="pv-g"></div>
 <label>خط اسم الظرف<select data-k="ef"><option value="">افتراضي</option>${FO(d.ef)}</select></label><div class="pvb g" id="pv-e"></div>
@@ -1430,7 +1479,7 @@ $('#wz').addEventListener('click',async e=>{
   else if(a==='pick')$('#u-'+b.dataset.u).click();
   else if(a==='rmpg'){S.d.bgs[cp]='';draw(true)}
   else if(a==='rmseal'){S.d.seal='';draw(true)}
-  else if(a==='lat'){S.d.lat=!(S.d.lat!==undefined?!!S.d.lat:!!tp().bgt);draw(true)}else if(a==='orn'){S.d.orn=!(S.d.orn===undefined?!tp().bgt:S.d.orn);draw(true)}else if(a==='fnt'){const k=b.dataset.k;S.d[k]=b.dataset.v;b.parentElement.querySelectorAll('.fpo').forEach(x=>x.setAttribute('aria-pressed',x===b));pv();clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),150)}else if(a==='npos'){S.d.npos=b.dataset.v;draw(true)}else if(a==='pgan'){S.d.pgAn=S.d.pgAn===false;draw(true)}else if(a==='pgto'){S.d.pgTo=S.d.pgTo===false;draw(true)}else if(a==='pgs'){S.d.pgS=b.dataset.v;draw(true)}else if(a==='pnt'){S.d.pnT=b.dataset.v;draw(true)}else if(a==='dk'){S.d.dk=!(S.d.dk===undefined?!!tp().dk:S.d.dk);draw(true)}else if(a==='gls'){S.d.gls=!(S.d.gls===undefined?!!tp().gls:S.d.gls);draw(true)}else if(a==='cals'){S.d.cals=b.dataset.v;draw(true)}else if(a==='clr'){S.d[b.dataset.c]='';draw(true)}
+  else if(a==='lat'){S.d.lat=!(S.d.lat!==undefined?!!S.d.lat:!!tp().bgt);draw(true)}else if(a==='orn'){S.d.orn=!(S.d.orn===undefined?!tp().bgt:S.d.orn);draw(true)}else if(a==='fnt'){const k=b.dataset.k;S.d[k]=b.dataset.v;b.parentElement.querySelectorAll('.fpo').forEach(x=>x.setAttribute('aria-pressed',x===b));pv();clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),150)}else if(a==='npos'){S.d.npos=b.dataset.v;draw(true)}else if(a==='cdp'){S.d.cdP=b.dataset.v;draw(true)}else if(a==='cds'){S.d.cdS=b.dataset.v;draw(true)}else if(a==='cdlo'){S.d.cdLo=S.d.cdLo===false;draw(true)}else if(a==='pgan'){S.d.pgAn=S.d.pgAn===false;draw(true)}else if(a==='pgto'){S.d.pgTo=S.d.pgTo===false;draw(true)}else if(a==='pgs'){S.d.pgS=b.dataset.v;draw(true)}else if(a==='pnt'){S.d.pnT=b.dataset.v;draw(true)}else if(a==='dk'){S.d.dk=!(S.d.dk===undefined?!!tp().dk:S.d.dk);draw(true)}else if(a==='gls'){S.d.gls=!(S.d.gls===undefined?!!tp().gls:S.d.gls);draw(true)}else if(a==='cals'){S.d.cals=b.dataset.v;draw(true)}else if(a==='clr'){S.d[b.dataset.c]='';draw(true)}
   else if(a==='sflt'){sf=!sf;panel()}
   else if(a==='rmart'){(S.d.myArt||[]).splice(+b.dataset.i,1);if(/^u/.test(S.d.sg||''))S.d.sg='';draw(true)}
   else if(a==='rmg'){S.d.gallery.splice(+b.dataset.i,1);draw(true)}
