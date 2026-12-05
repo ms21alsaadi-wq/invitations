@@ -104,7 +104,12 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .ql{font-weight:700;font-size:14px;color:var(--mu)}
 .cnt{position:absolute;inset-inline-end:24px;top:20px;background:var(--bg);border:1px solid var(--ln);border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px;z-index:1}
 .qt{font-size:21px;line-height:1.5;margin:14px 0 0;position:relative;z-index:1}
-.bar{height:3px;background:var(--ln)}.bar i{display:block;height:100%;background:#4B5160;transition:width .4s}
+.bar{height:3px;background:var(--ln)}
+.sj{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.sj button{width:30px;height:30px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--mu);font:700 13px Tajawal,sans-serif;cursor:pointer;padding:0}
+.sj button:hover{border-color:var(--gd);color:var(--gd)}
+.sj button[aria-current]{background:var(--gd);border-color:var(--gd);color:#fff}
+.sj button:focus-visible{outline:3px solid var(--gd);outline-offset:2px}.bar i{display:block;height:100%;background:#4B5160;transition:width .4s}
 .qb{padding:22px 24px;min-height:200px}
 .qb label{display:grid;gap:4px;font-weight:500;font-size:15px}
 .qb input,.qb textarea{font:400 17px Tajawal,sans-serif;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--tx);width:100%}
@@ -1255,7 +1260,7 @@ function plain(){
 const say=m=>{const x=$('#msgbox');if(x)x.textContent=m};
 const save=sh=>{try{localStorage.setItem('draft',JSON.stringify(S,(k,v)=>k==='music'?undefined:v));if(sh)say('تم حفظ المسودة على هذا الجهاز.')}catch(_){if(sh)say('الحفظ غير متاح هنا.')}};
 function stepper(){$('#stp').innerHTML='<div class="stp">'+['التصميم','المعاينة','المشاركة'].map((n,i)=>`<div class="sd${i<W.g?' dn':''}${i===W.g?' on':''}"><b>${i<W.g?'✓':i+1}</b><small>${n}</small></div>${i<2?'<hr>':''}`).join('')+'</div>'}
-const card=(l,q,b,c,p)=>`<div class="qc"><div class="qh">${c?`<div class="wm">${String(c[0]).padStart(2,'0')}</div><span class="cnt">${c[0]} / ${c[1]}</span>`:''}<div class="ql">${l}</div><h3 class="qt">${q}</h3></div><div class="bar"><i style="width:${p}%"></i></div><div class="qb">${b}</div>${c?`<div class="qf"><span>الخطوة ${c[0]} / ${c[1]}</span><span>${c[1]-c[0]?(c[1]-c[0])+' خطوات متبقية':'الخطوة الأخيرة'}</span></div>`:''}</div>`;
+const card=(l,q,b,c,p)=>`<div class="qc"><div class="qh">${c?`<div class="wm">${String(c[0]).padStart(2,'0')}</div><span class="cnt">${c[0]} / ${c[1]}</span>`:''}<div class="ql">${l}</div><h3 class="qt">${q}</h3>${c&&W.g===0?`<nav class="sj" aria-label="الانتقال إلى خطوة">${ST.map((x,i)=>`<button type="button" data-a="gost" data-i="${i}" title="${x.t}" aria-label="الخطوة ${i+1}: ${x.t}"${i===W.s?' aria-current="step"':''}>${i+1}</button>`).join('')}</nav>`:''}</div><div class="bar"><i style="width:${p}%"></i></div><div class="qb">${b}</div>${c?`<div class="qf"><span>الخطوة ${c[0]} / ${c[1]}</span><span>${c[1]-c[0]?(c[1]-c[0])+' خطوات متبقية':'الخطوة الأخيرة'}</span></div>`:''}</div>`;
 const nav=(t,act,lab,dots)=>`<div class="nb"><button class="bk" data-a="bk"${W.g===0&&W.s===0?' disabled':''}><span data-ic="chr"></span>رجوع</button><div class="mid"><b>${t}</b>${dots?`<div class="dots">${ST.map((_,i)=>`<u class="${i===W.s?'on':''}"></u>`).join('')}</div>`:''}</div><button class="nx${act==='nw'?' dk':''}" data-a="${act}">${lab}<span data-ic="chl"></span></button></div>`;
 function panel(){
   if(_pv&&(W.g!==0||ST[W.s].t!=='الموسيقى')){_pv.pause();_pv=null}
@@ -1283,6 +1288,7 @@ $('#wz').addEventListener('click',async e=>{
   if(b.dataset.tp){S.t=b.dataset.tp==='c'?'c':+b.dataset.tp;return draw(false)}
   if(a==='dis'){dismissed=true;panel()}
   else if(a==='res'){S=JSON.parse(JSON.stringify(DR));dismissed=true;W={g:1,s:0};draw(false)}
+  else if(a==='gost'){W.g=0;W.s=+b.dataset.i;save();draw(true);const q=$('#wz .qc');if(q&&q.getBoundingClientRect().top<0)q.scrollIntoView({block:'start'})}
   else if(a==='nx'){if(W.g===0&&W.s<n-1)W.s++;else W.g++;save();draw(W.g===0)}
   else if(a==='bk'){if(W.g===0)W.s--;else if(W.g===1){W.g=0;W.s=n-1}else W.g=1;draw(W.g===0)}
   else if(a==='rp')mount($('#studioInv'),S.d,tp(),false);
