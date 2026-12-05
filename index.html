@@ -507,6 +507,10 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .inv .nm{font-size:46px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
 .inv .ms{font-size:15px;opacity:.85;align-self:stretch}.inv .ms:empty{display:none}
 .inv .wh b{display:block;font-size:20px}.inv .wh span{color:var(--ac);font-size:17px}
+.inv .vbox{display:flex;flex-direction:column;align-items:center;gap:10px}
+.inv .vbox>*{margin:0;animation:none}
+.inv .vbox .pinart{width:54px;margin:0 auto}
+.inv .vbox .vn+.vn{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:10px;align-self:stretch}
 .inv .vn{display:grid;gap:2px;justify-items:center;font-size:16px}.inv .vn small{font-size:13px;opacity:.85}
 .inv a.mp{color:var(--ac);font-size:14px}
 .inv .cd{display:grid;grid-template-columns:repeat(4,56px);gap:8px;direction:rtl}
@@ -950,7 +954,8 @@ function inv(d,t){
   const nmB=t.cdt&&(d.npos||(t.npos||'t'))==='b',nmH=d.useImg&&d.nimg?`<img class="ni" style="--i:${nmB?5:2}" src="${d.nimg}" alt="">`:`<h2 class="nm${nmB?' nmb':''}" style="--i:${nmB?5:2}${d.nf?`;font-family:${d.nf}`:''}${d.nmS!=null||nmB?`;font-size:${Math.round(46*Math.min(130,Math.max(40,+(d.nmS??70)||70))/100)}px`:''}">${esc(d.names)}</h2>`;
   const cvT=`${topH(d,e)}${nmB?'':nmH}${fam?`<p class="fam" style="--i:3;font-family:${d.ff||'inherit'};font-size:${d.fs||18}px">${esc(fam)}</p>`:''}<div class="ms" style="--i:4;text-align:${d.ta||'center'};font-size:${d.tsz||15}px;letter-spacing:${d.tls||0}px;word-spacing:${(d.tls||0)*3}px;line-height:${d.tlh||1.6};--pp:${d.tps||0}px">${msgHtml(d)}</div>${nmB?nmH:''}`;
   const cs=[`${(d.orn===undefined?!t.bgt:d.orn)?'<div class="orn"></div>':''}${artH}${t.mono?monoH(d,t):''}${t.cdt?cdtH(d):cvT}`,
-  `${t.cdt?`<div class="cvm" style="--i:0">${dkH(d,t)}${cvT}</div>`:dkH(d,t)}${ok?calH(d,dt,ds,ts,vs,t,lt):`<div class="wh" style="--i:0"><b>${ds}</b><span>${ts}</span></div>`}${t.pin?(fm?`<a class="pinart" style="--i:1" href="${esc(fm)}" target="_blank" rel="noopener" aria-label="الموقع على الخريطة"><img src="${t.pin}" alt=""></a>`:`<span class="pinart" style="--i:1"><img src="${t.pin}" alt=""></span>`):''}${vh}`,
+  (()=>{const pinH=t.pin?(fm?`<a class="pinart" style="--i:1" href="${esc(fm)}" target="_blank" rel="noopener" aria-label="الموقع على الخريطة"><img src="${t.pin}" alt=""></a>`:`<span class="pinart" style="--i:1"><img src="${t.pin}" alt=""></span>`):'',calX=ok?calH(d,dt,ds,ts,vs,t,lt):`<div class="wh" style="--i:0"><b>${ds}</b><span>${ts}</span></div>`;
+    return t.cdt?`<div class="cvm" style="--i:0">${dkH(d,t)}${cvT}</div>${pinH||vh?`<div class="vbox" style="--i:1">${pinH}${vh}</div>`:''}${calX}`:`${dkH(d,t)}${calX}${pinH}${vh}`})(),
   `<p class="pre" style="--i:0">باقٍ على الموعد</p><div class="cd" style="--i:1" data-t="${ok?tzT(d.date,d.time||'00:00',d.tz||'Asia/Riyadh'):''}"></div>${d.rsOn===false?'':'<button class="rs" style="--i:2">تأكيد الحضور</button>'}`];
   if(prog.length)cs.splice(2,0,progH);
   if(rl.length)cs.splice(cs.length-1,0,rulesH);
