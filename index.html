@@ -150,7 +150,7 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .inv .pg{flex:0 0 auto;position:relative;background-size:cover;background-position:center}
 .inv .pg.first{min-height:100%;display:flex;flex-direction:column}.inv .pg.first .in{flex:1}
 .inv .pg.em{min-height:70%}
-.inv .byb{display:grid;gap:3px;justify-items:center;font-size:13px;opacity:.85}.inv .byb::before{content:"";width:64px;height:1px;background:var(--ac);margin-bottom:10px}.inv .byb a,.inv .byb b{color:var(--ac);font-size:16px;font-weight:700;text-decoration:none}
+.inv .byb{display:grid;gap:3px;justify-items:center;font-size:13px;opacity:.85}.inv .byb a,.inv .byb b{color:var(--ac);font-size:16px;font-weight:700;text-decoration:none}
 .inv .pg:not(.vis) .in>*{animation-play-state:paused}
 .inv.cu canvas{z-index:2;pointer-events:none}
 .inv .in .rs{display:none}
@@ -254,7 +254,7 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .inv .cvm{display:flex;flex-direction:column;align-items:center;gap:12px;align-self:stretch;margin-bottom:22px!important}
 .inv .cvm>*{margin:0}
 .inv .cvm .nmb{margin-top:10px!important}
-.inv.gls .pg.sec .in>*:not(.pinart):not(.rs):not(.pre):not(:empty){background:rgba(255,255,255,var(--ga));border:1px solid rgba(255,255,255,calc(var(--ga) + .3));-webkit-backdrop-filter:blur(var(--gb));backdrop-filter:blur(var(--gb));border-radius:22px;padding:18px 16px;box-shadow:0 8px 26px rgba(0,0,0,.08);box-sizing:border-box;align-self:stretch;width:auto;max-width:none;overflow:visible}
+.inv.gls .pg.sec .in>*:not(.pinart):not(.rs):not(.pre):not(.byb):not(:empty){background:rgba(255,255,255,var(--ga));border:1px solid rgba(255,255,255,calc(var(--ga) + .3));-webkit-backdrop-filter:blur(var(--gb));backdrop-filter:blur(var(--gb));border-radius:22px;padding:18px 16px;box-shadow:0 8px 26px rgba(0,0,0,.08);box-sizing:border-box;align-self:stretch;width:auto;max-width:none;overflow:visible}
 .inv.gls .pg.sec .in>* .ms{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
 /* program custom icons */
 .pr .prx{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mu);flex-wrap:wrap}
@@ -274,7 +274,8 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .inv.gls .pg.sec>.in>.cvm,.inv.bgt .pg.sec>.in>.cvm{margin-bottom:0!important}
 .inv.bgt .pg.sec>.in{padding-bottom:var(--cg,18px)}
 .inv.bgt .pg.sec+.pg.sec>.in{padding-top:0}
-.inv.bgt .pg.sec.last>.in{padding-bottom:var(--cg,18px)}
+.inv.bgt .pg.sec.last>.in{padding-bottom:calc(var(--sb)*var(--bk) + var(--cg,18px))}
+.inv.bgt .pg.last>.byz{position:absolute;left:30px;right:30px;bottom:calc(205*var(--bk));z-index:1}
 .inv .calc{--cc:var(--ac)}.inv .calc .cl1,.inv .calc .cl2{display:contents}
 .inv .calc .cm{background:var(--cc)}.inv .calc .cti{color:var(--cc)}.inv .calc .svd{background:var(--cc)}
 .inv .calc.s2{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;width:min(280px,100%);padding:0 0 6px;border-radius:0}
@@ -1055,7 +1056,7 @@ function inv(d,t){
   const pmH=`<div class="prg pm${pmb.length>220?' dn':''}" style="--i:0"><h3>${esc(d.pmT||'رسالة شخصية')}</h3><p class="pb">${esc(pmb)}</p>${d.pmS?`<p class="ps">${esc(d.pmS)}</p>`:''}</div>`;
   const by=d.by!==false,byn=(d.byn||'').trim().slice(0,40),site=location.origin+location.pathname.replace(/index\.html$/,'');
   const byH=`<div class="byb" style="--i:0"><small>صُمّمت هذه الدعوة بواسطة</small>${byn?`<b>${esc(byn)}</b>`:`<a href="${esc(site)}" target="_blank" rel="noopener">دعواتي</a>`}</div>`;
-  const L=[0,1,2,3,4].filter(i=>bg[i]).pop(),np=Math.max((cdP==='end'?3:2)+(by?1:0)+(prog.length?1:0)+(rl.length?1:0)+(dcs.length?1:0)+(hs.length?1:0)+(gp0.length?1:0)+(pmb?1:0),(L===undefined?-1:L)+1);
+  const L=[0,1,2,3,4].filter(i=>bg[i]).pop(),np=Math.max((cdP==='end'?3:2)+(by&&!t.bgt?1:0)+(prog.length?1:0)+(rl.length?1:0)+(dcs.length?1:0)+(hs.length?1:0)+(gp0.length?1:0)+(pmb?1:0),(L===undefined?-1:L)+1,t.bgt?3:0);
   const sv=q=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${q}</svg>`;
   const I={tel:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',mus:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',pin:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',hrt:'<path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8C9.5 8 8 7 8 5.5S9.5 3 12 8c2.5-5 4-3.5 4-2.5S14.5 8 12 8z"/>'};
   const ti=(k,lab,ic)=>`<button class="ti" data-sh="${k}"><i>${sv(I[ic])}</i><small>${lab}</small></button>`;
@@ -1103,9 +1104,9 @@ function inv(d,t){
   if(gp0.length)cs.splice(cs.length-1,0,galH);
   if(pmb)cs.splice(cs.length-1,0,pmH);
   if(cs[cs.length-1]===null)cs.pop();
-  if(by)cs.push(byH);
+  if(by&&!t.bgt)cs.push(byH);
   const SP=t.story?STORY[t.story]:null,sck=i=>np<2?0:Math.round(i*4/(np-1));
-  const pages=Array.from({length:np},(_,i)=>`<div class="pg${i?' sec':' first vis'}${i===np-1?' last':''}${cs[i]?'':' em'}"${pg(i)}>${i===0||i===np-1?FLW:''}${cs[i]?`<div class="in">${cs[i]}</div>`:''}${SP?storySvg(sck(i),SP):''}</div>`).join('');
+  const pages=Array.from({length:np},(_,i)=>`<div class="pg${i?' sec':' first vis'}${i===np-1?' last':''}${cs[i]?'':' em'}"${pg(i)}>${i===0||i===np-1?FLW:''}${cs[i]?`<div class="in">${cs[i]}</div>`:''}${i===np-1&&by&&t.bgt?byH.replace('class="byb"','class="byb byz"'):''}${SP?storySvg(sck(i),SP):''}</div>`).join('');
   return `<div class="inv${cu?' cu':''}${t.story?' story':''}${t.envt?' envt':''}${t.bgt?' bgt':''}${(d.gls===undefined?!!t.gls:d.gls)?' gls':''}" style="${t.eb?`--eb:${t.eb};`:''}--ga:${(d.gla??35)/100};--gb:${d.glb??10}px;--cg:${Math.min(48,Math.max(6,+(d.cgp??18)||18))}px;--b1:${t.b[0]};--b2:${t.b[1]};--ink:${d.tc||t.ink};--ac:${d.tc2||t.ac};font-family:${d.gf||t.f}"><canvas></canvas><div class="pgs">${pages}${tb}</div>${au}${sheet}${d.hc?'':gal}${sl}</div>`;
 }
 function mount(el,d,t,still){
