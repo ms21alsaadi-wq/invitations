@@ -1707,7 +1707,7 @@ function plain(){
   return [e[1],d.names,famStr(d),d.msg,w,...vsLines(d),...progLines(d),...rulesLines(d),...dcLines(d),...hotelLines(d),...pmLines(d),...ctLines(d)].filter(Boolean).join('\n');
 }
 const say=m=>{const x=$('#msgbox');if(x)x.textContent=m};
-const save=sh=>{try{localStorage.setItem('draft',JSON.stringify(S,(k,v)=>k==='music'?undefined:v));if(sh)say('تم حفظ المسودة على هذا الجهاز.')}catch(_){if(sh)say('الحفظ غير متاح هنا.')}};
+const save=sh=>{try{localStorage.setItem('draft',JSON.stringify(S,(k,v)=>k==='music'&&/^blob:/.test(v||'')?undefined:v));if(sh)say('تم حفظ المسودة على هذا الجهاز.')}catch(_){if(sh)say('الحفظ غير متاح هنا.')}};
 function stepper(){$('#stp').innerHTML='<div class="stp">'+['التصميم','المعاينة','المشاركة'].map((n,i)=>`<div class="sd${i<W.g?' dn':''}${i===W.g?' on':''}"><b>${i<W.g?'✓':i+1}</b><small>${n}</small></div>${i<2?'<hr>':''}`).join('')+'</div>'}
 const card=(l,q,b,c,p)=>`<div class="qc"><div class="qh">${c?`<div class="wm">${String(c[0]).padStart(2,'0')}</div><span class="cnt">${c[0]} / ${c[1]}</span>`:''}<div class="ql">${l}</div><h3 class="qt">${q}</h3>${c&&W.g===0?`<nav class="sj" aria-label="الانتقال إلى خطوة">${ST.map((x,i)=>`<button type="button" data-a="gost" data-i="${i}" title="${x.t}" aria-label="الخطوة ${i+1}: ${x.t}"${i===W.s?' aria-current="step"':''}>${i+1}</button>`).join('')}</nav>`:''}</div><div class="bar"><i style="width:${p}%"></i></div><div class="qb">${b}</div>${c?`<div class="qf"><span>الخطوة ${c[0]} / ${c[1]}</span><span>${c[1]-c[0]?(c[1]-c[0])+' خطوات متبقية':'الخطوة الأخيرة'}</span></div>`:''}</div>`;
 const nav=(t,act,lab,dots)=>`<div class="nb"><button class="bk" data-a="bk"${W.g===0&&W.s===0?' disabled':''}><span data-ic="chr"></span>رجوع</button><div class="mid"><b>${t}</b>${dots?`<div class="dots">${ST.map((_,i)=>`<u class="${i===W.s?'on':''}"></u>`).join('')}</div>`:''}</div><button class="nx${act==='nw'?' dk':''}" data-a="${act}">${lab}<span data-ic="chl"></span></button></div>`;
@@ -1771,7 +1771,7 @@ $('#wz').addEventListener('click',async e=>{
   else if(a==='addp'){S.d.prog.push({t:'',h:'20:00',ic:''});draw(true)}
   else if(a==='rmp'){S.d.prog.splice(+b.dataset.i,1);draw(true)}
   else if(a==='mvp'){const i=+b.dataset.i,j=i+(+b.dataset.d),A=S.d.prog;if(A[j]){[A[i],A[j]]=[A[j],A[i]];draw(true)}}
-  else if(a==='rmmu'){S.d.music='';S.d.mlib='';S.d.mn='';S.d.ytu='';draw(true)}
+  else if(a==='rmmu'){MUSF=null;S.d.music='';S.d.mlib='';S.d.mn='';S.d.ytu='';draw(true)}
   else if(a==='qe'){S.d.qe=!S.d.qe;if(S.d.qe&&!S.d.qc)S.d.qc=Math.random().toString(36).slice(2,8).toUpperCase();draw(true)}
   else if(a==='qtry'){showPass($('#studioInv .inv'),'ضيفنا الكريم',1)}
   else if(a==='fp'){openFull()}
@@ -1794,14 +1794,14 @@ $('#wz').addEventListener('click',async e=>{
 });
 $('#wz').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cr'){e.preventDefault();$('#wz [data-a="addr"]').click()}});
 $('#wz').addEventListener('mousedown',e=>{if(e.target.closest('[data-ex]'))e.preventDefault()});
-$('#wz').addEventListener('input',e=>{const t=e.target;if(t.id==='ed'){syncEd();return}let k=t.dataset.k,v=t.value;if(k==='mlib'){S.d.mlib=v;S.d.music='';S.d.ytu='';S.d.mn=v?(LIB.find(x=>x.id===v)||{}).n:'';if(_pv){_pv.pause();_pv=null}draw(true);return}if(t.dataset.pf){S.d.prog[+t.dataset.pi][t.dataset.pf]=v;clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250);return}if(t.dataset.wf){S.d.wl[+t.dataset.wi][t.dataset.wf]=v;clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250);return}if(t.dataset.cf){S.d.contacts[+t.dataset.ci][t.dataset.cf]=v;clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250);return}if(t.dataset.hf){S.d.hotels[+t.dataset.hi][t.dataset.hf]=v;clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250);return}if(t.dataset.sw!==undefined){S.d.dcc[+t.dataset.sw]=v;clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250);return}if(t.dataset.vf){S.d.vs[+t.dataset.vi][t.dataset.vf]=v;syncV();clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250);return}
+$('#wz').addEventListener('input',e=>{const t=e.target;if(t.id==='ed'){syncEd();return}let k=t.dataset.k,v=t.value;if(k==='mlib'){S.d.mlib=v;MUSF=null;S.d.music='';S.d.ytu='';S.d.mn=v?(LIB.find(x=>x.id===v)||{}).n:'';if(_pv){_pv.pause();_pv=null}draw(true);return}if(t.dataset.pf){S.d.prog[+t.dataset.pi][t.dataset.pf]=v;clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250);return}if(t.dataset.wf){S.d.wl[+t.dataset.wi][t.dataset.wf]=v;clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250);return}if(t.dataset.cf){S.d.contacts[+t.dataset.ci][t.dataset.cf]=v;clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250);return}if(t.dataset.hf){S.d.hotels[+t.dataset.hi][t.dataset.hf]=v;clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250);return}if(t.dataset.sw!==undefined){S.d.dcc[+t.dataset.sw]=v;clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250);return}if(t.dataset.vf){S.d.vs[+t.dataset.vi][t.dataset.vf]=v;syncV();clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250);return}
   if(t.dataset.c){k=t.dataset.c;if(t.type==='text'){if(!/^#?[0-9a-f]{6}$/i.test(v))return;v='#'+v.replace('#','')}document.querySelectorAll('input[data-c="'+k+'"]').forEach(x=>{if(x!==t)x.value=v})}
   if(t.dataset.dtl){if(!v)return;S.d.date=v.slice(0,10);S.d.time=v.slice(11,16)}else{if(!k)return;S.d[k]=v;if(k==='n1'||k==='n2')syncNames(S.d)}pv();clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),250)});
 $('#wz').addEventListener('change',e=>{
   const u=e.target.dataset.up,f=e.target.files&&e.target.files[0];if(!u||!f)return;
   if(u==='gal'){const A=S.d.gallery=S.d.gallery||[],fs=[...e.target.files].slice(0,6-A.length);
     Promise.all(fs.map(f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(f)}))).then(a=>{a.filter(Boolean).forEach(x=>{if(S.d.gallery.length<6)S.d.gallery.push(x)});draw(false)});return}
-  if(u==='music'){S.d.music=URL.createObjectURL(f);S.d.mlib='';S.d.ytu='';S.d.mn=f.name.replace(/\.[^.]+$/,'');draw(true);return}
+  if(u==='music'){if(f.size>15*1024*1024){alert('ملف الموسيقى كبير، الحد الأقصى 15 ميجا');e.target.value='';return}MUSF=f;S.d.music=URL.createObjectURL(f);S.d.mlib='';S.d.ytu='';S.d.mn=f.name.replace(/\.[^.]+$/,'');draw(true);return}
   const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=u==='mono'?900:u==='seal'?240:u==='nimg'||u==='himg'||u==='art'||u==='qr'?480:u==='wi'?300:u==='pim'?200:720,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     if(u==='mono'){S.d.mono=c.toDataURL('image/png');e.target.value=''}else if(u==='seal'){S.d.seal=c.toDataURL('image/png');S.t='c'}else if(u==='nimg')S.d.nimg=c.toDataURL('image/png');else if(u==='himg')S.d.himg=c.toDataURL('image/png');else if(u==='pim'){S.d.prog[+e.target.dataset.i].img=c.toDataURL('image/png')}else if(u==='qr')S.d.qr=c.toDataURL('image/png');else if(u==='wi'){S.d.wl[+e.target.dataset.i].img=c.toDataURL('image/jpeg',.8)}else if(u==='art'){const a=S.d.myArt=S.d.myArt||[];if(a.length<6){a.push(c.toDataURL('image/png'));S.d.sg='u'+(a.length-1)}}else{S.d.bgs=S.d.bgs||['','','','',''];S.d.bgs[cp]=c.toDataURL('image/jpeg',.8);S.t='c'}
     draw(false)};im.src=r.result};r.readAsDataURL(f);
@@ -1857,15 +1857,23 @@ $('#acc').addEventListener('click',()=>{if(user)go('my');else openAuth(()=>go('m
 /* publish */
 function pubBox(){const l=S.slug?pubUrl(S.slug):'';
   return `<button class="nx dk" data-a="pub" style="justify-content:center">${S.slug?'تحديث الدعوة المنشورة':'نشر الدعوة وإنشاء رابط'}</button>`
-   +(l?`<div class="lkb"><input readonly dir="ltr" value="${esc(l)}" aria-label="رابط الدعوة" onfocus="this.select()"><button class="nx" data-a="cpl">نسخ الرابط</button><a class="nx" target="_blank" rel="noopener" href="${esc(l)}">فتح الدعوة</a><a class="nx dk" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(plain()+'\n\n'+l)}">إرسال الرابط عبر واتساب</a></div>`:'')
+   +(l?`<div class="lkb"><input readonly dir="ltr" value="${esc(l)}" aria-label="رابط الدعوة" onfocus="this.select()"><button class="nx" data-a="cpl">نسخ الرابط</button><a class="nx" target="_blank" rel="noopener" href="${esc(l)}">فتح الدعوة</a><a class="nx dk" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(l+'\n\n'+plain())}">إرسال الرابط عبر واتساب</a></div>`:'')
    +`<p class="note">${user?'':'سجّل الدخول لنشر دعوتك وتلقّي ردود ضيوفك.'}</p>`}
-let pubBusy=false;
+let pubBusy=false,MUSF=null;
 async function publish(){
   if(!sb)return say('الخدمة غير متاحة حالياً.');
   if(!user)return openAuth(()=>publish());
   if(pubBusy)return;pubBusy=true;say('جارٍ النشر…');
   try{
-    const data=JSON.parse(JSON.stringify({t:S.t,d:S.d},(k,v)=>k==='music'?undefined:v));
+    if(/^blob:/.test(S.d.music||'')){
+      if(!MUSF){say('ارفع ملف الموسيقى مرة ثانية ثم انشر.');return}
+      say('جارٍ رفع الموسيقى…');
+      const ext=((MUSF.name.match(/\.([a-z0-9]{2,5})$/i)||[])[1]||'mp3').toLowerCase(),path=user.id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))+'.'+ext;
+      const up=await sb.storage.from('invite-music').upload(path,MUSF,{contentType:MUSF.type||'audio/mpeg',upsert:false,cacheControl:'31536000'});
+      if(up.error){say('تعذّر رفع الموسيقى ولم يتم النشر: '+(/bucket/i.test(up.error.message||'')?'مخزن الموسيقى غير مفعّل بعد':arErr(up.error)));return}
+      S.d.music=sb.storage.from('invite-music').getPublicUrl(path).data.publicUrl;MUSF=null;save();say('جارٍ النشر…')
+    }
+    const data=JSON.parse(JSON.stringify({t:S.t,d:S.d},(k,v)=>k==='music'&&/^blob:/.test(v||'')?undefined:v));
     if(JSON.stringify(data).length>6e6){say('حجم الصور كبير جداً، قلّل عدد الصور أو أحجامها.');return}
     const row={title:(S.d.names||'دعوة').slice(0,120),data,status:'published'};
     let r=null;
