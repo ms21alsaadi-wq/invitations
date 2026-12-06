@@ -174,98 +174,26 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 
 
 
-/* ===== envelope styles (seal / heart / curtain / door) ===== */
-.eno{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px;margin-top:8px}
-.eno .op{display:grid;justify-items:center;gap:6px;padding:10px 4px;font-size:12px;min-height:0}
-.eno svg{width:56px;height:42px}
+/* ===== envelope: template background + couple names ===== */
 .enrp{margin-top:14px;display:inline-block}
-.inv .sl.ens{container-type:size;display:block;padding:0;margin:0;overflow:hidden;text-align:center;color:var(--ink);--k:calc(100cqw/864);--f1:var(--ac);--f2:color-mix(in srgb,var(--ac) 55%,#fff);--f3:color-mix(in srgb,var(--ac) 22%,#fff);--f4:color-mix(in srgb,var(--ac) 40%,#466b45);--f5:color-mix(in srgb,var(--ac) 25%,#2f4f2e);--rbc:var(--ac);transform:none;transition:opacity .8s ease var(--od,.3s),visibility 0s linear calc(var(--od,.3s) + .8s)}
-.inv .sl.ens.art{--f1:#E3869B;--f2:#F2B4A8;--f3:#F8E6BE;--f4:#8AA66E;--f5:#5F7E4C}
+.inv .sl.ens{container-type:size;display:block;padding:0;margin:0;overflow:hidden;text-align:center;color:var(--ink);--k:calc(100cqw/864);transform:none;background:color-mix(in srgb,var(--b1) 35%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .9s ease .35s,visibility 0s linear 1.25s}
+.inv .sl.ens.art{background:var(--ub) center calc(675*var(--k))/100% auto repeat-y,var(--eb,var(--b1));-webkit-backdrop-filter:none;backdrop-filter:none}
 .inv .sl.ens.go{opacity:0;transform:none;visibility:hidden;pointer-events:none}
 .inv .sl.ens>*{position:absolute;display:block}
 .inv .sl.ens i,.inv .sl.ens b{font-style:normal}
-.inv .sl.ens .esp{position:absolute;width:128px;height:auto;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(90,40,40,.16));z-index:2}
-.inv .sl.ens .esp .es{stroke:var(--f5);stroke-width:1.5}
-.inv .sl.ens .esp .eg{fill:var(--f4)}
-.inv .sl.ens .esp .ev{stroke:var(--f5);stroke-width:.8;opacity:.55}
-.inv .sl.ens .esp .fa{fill:var(--f1)}.inv .sl.ens .esp .fb{fill:var(--f2)}.inv .sl.ens .esp .fc{fill:var(--f3)}
-.inv .sl.ens .esp .ew circle{fill:#fff;stroke:var(--f3);stroke-width:.6}
-.inv .sl.ens .enm{display:grid;justify-items:center;line-height:1.2;color:var(--enk,var(--ink));position:relative;z-index:3}
-.inv .sl.ens .enm i{display:block;font-size:30px;font-weight:700;overflow-wrap:anywhere}
-.inv .sl.ens .enm b{display:block;font-size:19px;color:var(--ac);font-weight:400;margin:-2px 0}
-.inv .sl.ens .enh{left:0;right:0;bottom:13%;font-size:13px;letter-spacing:.04em;color:var(--ink);z-index:6;animation:enhp 2.4s ease-in-out infinite;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.inv .sl.ens .ent{left:0;right:0;top:0;height:calc(675*var(--k));background:var(--u1) top center/100% auto no-repeat;transition:transform 1.3s cubic-bezier(.4,0,.2,1)}
+.inv .sl.ens .enb{left:0;right:0;bottom:0;height:calc(601*var(--k));background:var(--u4) bottom center/100% auto no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 calc(90*var(--k)));mask-image:linear-gradient(transparent,#000 calc(90*var(--k)));transition:transform 1.3s cubic-bezier(.4,0,.2,1)}
+.inv .sl.ens.go .ent{transform:translateY(-5%)}
+.inv .sl.ens.go .enb{transform:translateY(5%)}
+.inv .sl.ens .enmd{left:0;right:0;top:46%;transform:translateY(-50%);padding:0 12%;display:grid;justify-items:center;gap:16px;z-index:3;transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .6s}
+.inv .sl.ens .enmd>img{width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 8px 20px -6px rgba(0,0,0,.3)}
+.inv .sl.ens .enm{display:grid;justify-items:center;line-height:1.25;animation:enin 1.6s cubic-bezier(.2,.7,.2,1) both}
+.inv .sl.ens .enm i{display:block;font-size:40px;font-weight:700;overflow-wrap:anywhere;text-shadow:0 2px 18px color-mix(in srgb,var(--b1) 85%,transparent)}
+.inv .sl.ens .enm b{display:block;font-size:24px;color:var(--ac);font-weight:400;margin:2px 0}
+.inv .sl.ens .enh{display:block;font-size:13px;letter-spacing:.04em;color:var(--ink);opacity:.45;animation:enhp 2.4s ease-in-out 1.2s infinite}
 @keyframes enhp{0%,100%{opacity:.45}50%{opacity:1}}
-.inv .sl.ens.go .enh{opacity:0;animation:none;transition:opacity .3s}
-/* seal + heart */
-.inv .sl.ens-seal,.inv .sl.ens-heart{--od:.35s;background:color-mix(in srgb,var(--b1) 35%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.inv .sl.ens-seal.art,.inv .sl.ens-heart.art{background:var(--ub) center calc(675*var(--k))/100% auto repeat-y,var(--eb,var(--b1));-webkit-backdrop-filter:none;backdrop-filter:none}
-.inv .sl.ens .ent{left:0;right:0;top:0;height:calc(675*var(--k));background:var(--u1) top center/100% auto no-repeat}
-.inv .sl.ens .enb{left:0;right:0;bottom:0;height:calc(601*var(--k));background:var(--u4) bottom center/100% auto no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 calc(90*var(--k)));mask-image:linear-gradient(transparent,#000 calc(90*var(--k)))}
-.inv .sl.ens .enmd{left:50%;top:46%;width:214px;height:214px;margin:-107px 0 0 -107px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff,#FCF6F2 60%,#F7EDE7);box-shadow:0 22px 44px -12px rgba(120,60,60,.3),inset 0 0 0 7px rgba(255,255,255,.95),inset 0 0 0 8.5px var(--ac),inset 0 0 0 12px rgba(255,255,255,.8),inset 0 0 0 12.8px color-mix(in srgb,var(--ac) 55%,transparent);display:grid;place-content:center;justify-items:center;padding:30px;z-index:3;animation:enfl 4.5s ease-in-out infinite;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .55s}
-@keyframes enfl{0%,100%{translate:0 0}50%{translate:0 -7px}}
-.inv .sl.ens .enmd>img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);margin:0;border-radius:50%;object-fit:cover}
-.inv .sl.ens .enmd .e1{left:-46px;top:-22px;transform:rotate(-14deg)}
-.inv .sl.ens .enmd .e2{right:-46px;bottom:-22px;transform:rotate(166deg)}
-.inv .sl.ens-seal .enh,.inv .sl.ens-heart .enh{bottom:auto;top:calc(46% + 132px)}
-.inv .sl.ens-seal.go .enmd,.inv .sl.ens-heart.go .enmd{transform:scale(1.22);opacity:0}
-.inv .sl.ens-heart .enmd{width:244px;height:220px;margin:-110px 0 0 -122px;border-radius:0;background:none;box-shadow:none;padding:16px 34px 58px;animation:none}
-.inv .sl.ens-heart .ehs{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 20px rgba(120,60,60,.24));animation:enhb 2s ease-in-out infinite;transform-origin:50% 55%}
-@keyframes enhb{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.04)}30%{transform:scale(1)}45%{transform:scale(1.025)}}
-.inv .sl.ens-heart .eh1{fill:#FFFCFA;stroke:var(--ac);stroke-width:2.2}
-.inv .sl.ens-heart .eh2{fill:none;stroke:color-mix(in srgb,var(--ac) 55%,transparent);stroke-width:1.1}
-.inv .sl.ens-heart .enmd .e1{left:-38px;top:-12px}
-.inv .sl.ens-heart .enmd .e2{right:-30px;bottom:34px;transform:rotate(160deg)}
-.inv .sl.ens-heart .enm i{font-size:26px}
-/* stage frame for curtain + door (template art) */
-.inv .sl.ens-cur,.inv .sl.ens-door{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-.inv .sl.ens .evl{left:0;right:0;top:0;height:calc(186*var(--k));background:var(--u1) top center/100% auto no-repeat;-webkit-mask-image:linear-gradient(#000 calc(100% - 30*var(--k)),transparent);mask-image:linear-gradient(#000 calc(100% - 30*var(--k)),transparent);z-index:4}
-.inv .sl.ens .evb{left:0;right:0;bottom:0;height:calc(200*var(--k));background:var(--u4) bottom center/100% auto no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 calc(26*var(--k)));mask-image:linear-gradient(transparent,#000 calc(26*var(--k)));z-index:4}
-.inv .sl.ens .esl,.inv .sl.ens .esr{top:0;bottom:0;width:calc(46*var(--k));background:var(--ub) left top/100cqw auto repeat-y;z-index:3}
-.inv .sl.ens .esl{left:0}.inv .sl.ens .esr{right:0;background-position:right top}
-.inv .sl.ens .evx{left:0;right:0;top:0;height:58px;z-index:4;background:radial-gradient(60% 100% at 50% 0,color-mix(in srgb,var(--enc) 78%,#000) 0 62%,transparent 64%) 0 6px/72px 40px repeat-x,linear-gradient(color-mix(in srgb,var(--enc) 78%,#000),color-mix(in srgb,var(--enc) 78%,#000)) 0 0/100% 16px no-repeat;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
-.inv .sl.ens .evx::after{content:"";position:absolute;left:0;right:0;top:14px;height:3px;background:var(--ac)}
-/* curtain */
-.inv .sl.ens-cur{--od:1.95s}
-.inv .sl.ens-cur .cpl,.inv .sl.ens-cur .cpr{top:0;bottom:0;width:51%;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 30%,rgba(0,0,0,.04) 70%,rgba(0,0,0,.13)),repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.06) 7px,rgba(0,0,0,.1) 15px,rgba(0,0,0,.03) 21px,rgba(255,255,255,.3) 27px),var(--enc);box-shadow:inset 0 -14px 22px -10px rgba(0,0,0,.2);transform:scaleX(calc(1 - var(--dp,0)*.16));transition:transform 1.75s cubic-bezier(.62,.04,.26,1) .3s,filter 1.75s .3s}
-.inv .sl.ens-cur .cpl{left:0;transform-origin:0 0}
-.inv .sl.ens-cur .cpr{right:0;transform-origin:100% 0}
-.inv .sl.ens-cur .cpl::after,.inv .sl.ens-cur .cpr::after{content:"";position:absolute;top:0;bottom:0;width:7px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 55%,#fff),var(--ac) 50%,color-mix(in srgb,var(--ac) 70%,#000));opacity:.9}
-.inv .sl.ens-cur .cpl::after{right:0}.inv .sl.ens-cur .cpr::after{left:0}
-.inv .sl.ens-cur.go .cpl,.inv .sl.ens-cur.go .cpr{transform:scaleX(.12);filter:brightness(.95)}
-.inv .sl.ens-cur.drag .cpl,.inv .sl.ens-cur.drag .cpr{transition:none}
-.inv .sl.ens .enp{left:50%;top:25%;width:224px;min-height:104px;margin-left:-112px;padding:18px 20px;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 50% 30%,#fff,#FCF6F2 65%,#F6ECE6);box-shadow:0 16px 30px -10px rgba(100,50,50,.32),inset 0 0 0 4px #fff,inset 0 0 0 5.5px var(--ac),inset 0 0 0 8.5px #fff,inset 0 0 0 9.2px color-mix(in srgb,var(--ac) 50%,transparent);display:grid;place-content:center;z-index:5;transition:transform .6s ease,opacity .45s}
-.inv .sl.ens .enp::before,.inv .sl.ens .enp::after{content:"";position:absolute;bottom:calc(100% - 10px);width:1.6px;height:calc(25cqh - 40px);background:linear-gradient(transparent,var(--ac) 30%);z-index:-1}
-.inv .sl.ens .enp::before{left:30%}.inv .sl.ens .enp::after{right:30%}
-.inv .sl.ens .enp .esp{width:94px}
-.inv .sl.ens .enp .e1{left:-46px;top:-26px;transform:rotate(-10deg)}
-.inv .sl.ens .enp .e2{right:-46px;bottom:-26px;transform:rotate(170deg)}
-.inv .sl.ens .enp .enm i{font-size:25px}
-.inv .sl.ens.go .enp{opacity:0;transform:translateY(-28px)}
-.inv .sl.ens .cbw{left:50%;top:56%;width:112px;margin-left:-56px;z-index:6;touch-action:none;cursor:grab;--rbc:var(--ac);filter:drop-shadow(0 7px 8px rgba(90,50,30,.28));transform:translateY(var(--dy,0px));transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .5s}
-.inv .sl.ens .cbw svg{display:block;width:100%;height:auto;transform-origin:50% 32%;animation:enbw 2.8s ease-in-out infinite}
-@keyframes enbw{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-4deg) translateY(2px)}40%{transform:rotate(0) translateY(6px)}60%{transform:rotate(4deg) translateY(2px)}}
-.inv .sl.ens .cbw .rb path{fill:var(--rbc)}
-.inv .sl.ens .cbw .rk{fill:color-mix(in srgb,var(--rbc) 78%,#000)}
-.inv .sl.ens.drag .cbw{transition:none;cursor:grabbing}
-.inv .sl.ens.drag .cbw svg{animation:none}
-.inv .sl.ens-cur.go .cbw{transform:translateY(calc(var(--dy,0px) + 70px)) scale(.6) rotate(-14deg);opacity:0;transition:transform .7s ease-in,opacity .55s}
-.inv .sl.ens-cur.art .enh,.inv .sl.ens-door.art .enh{bottom:calc(200*var(--k) + 6px)}.inv .sl.ens-cur .enh,.inv .sl.ens-door .enh{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:80%;padding:5px 14px;border-radius:99px;background:rgba(255,251,247,.88);box-shadow:0 2px 10px rgba(80,40,30,.12);font-size:12px;color:var(--enk,var(--ink));text-shadow:none}
-/* door */
-.inv .sl.ens-door{--od:1.75s}
-.inv .sl.ens-door .dgt{direction:ltr;left:calc(46*var(--k));right:calc(46*var(--k));top:calc(140*var(--k));bottom:calc(176*var(--k));display:flex;perspective:1100px;border-radius:50% 50% 0 0/130px 130px 0 0;box-shadow:0 0 0 100vmax var(--eb,var(--b1));z-index:1}
-.inv .sl.ens-door .dl,.inv .sl.ens-door .dr{position:relative;flex:1;display:block;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%,rgba(0,0,0,.05)),var(--enc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 50%,transparent),inset 0 0 34px rgba(150,100,80,.13);transition:transform 1.55s cubic-bezier(.6,.04,.3,1) .25s;backface-visibility:hidden}
-.inv .sl.ens-door .dl{transform-origin:0 50%;border-radius:100% 0 0 0/130px 0 0 0}
-.inv .sl.ens-door .dr{transform-origin:100% 50%;border-radius:0 100% 0 0/0 130px 0 0}
-.inv .sl.ens-door .dl b,.inv .sl.ens-door .dr b{position:absolute;left:15%;right:15%;top:24%;height:36%;border:1.5px solid color-mix(in srgb,var(--ac) 70%,transparent);border-radius:100% 100% 6px 6px/42% 42% 6px 6px}
-.inv .sl.ens-door .dl::before,.inv .sl.ens-door .dr::before{content:"";position:absolute;left:15%;right:15%;top:66%;bottom:8%;border:1.5px solid color-mix(in srgb,var(--ac) 70%,transparent);border-radius:6px}
-.inv .sl.ens-door .dl::after,.inv .sl.ens-door .dr::after{content:"";position:absolute;top:60%;width:7px;height:32px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 45%,#fff),var(--ac) 50%,color-mix(in srgb,var(--ac) 65%,#000));box-shadow:0 2px 4px rgba(0,0,0,.2)}
-.inv .sl.ens-door .dl::after{right:9px}.inv .sl.ens-door .dr::after{left:9px}
-.inv .sl.ens-door .dl .esp,.inv .sl.ens-door .dr .esp{left:50%;top:9%;width:86px;margin-left:-43px}
-.inv .sl.ens-door .dr .esp{transform:scaleX(-1)}
-.inv .sl.ens-door .enp{top:30%}
-.inv .sl.ens-door .enp::before,.inv .sl.ens-door .enp::after{display:none}
-.inv .sl.ens-door.go .dl{transform:rotateY(-104deg)}
-.inv .sl.ens-door.go .dr{transform:rotateY(104deg)}
+@keyframes enin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.inv .sl.ens.go .enmd{opacity:0;transform:translateY(calc(-50% - 26px))}
 
 /* calendar card + glass message */
 .inv .calc{width:min(250px,100%);margin:0 auto;border-radius:20px;overflow:hidden;text-align:center;background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:0 0 16px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
@@ -897,7 +825,7 @@ const T=[
 {n:'قصة العمر',b:['#D3EAE8','#B5D6D5'],ink:'#1E3A3F',ac:'#3F7479',f:'Amiri,serif',fx:'hearts',ev:'wedding',names:'نوف وعبدالعزيز',story:'teal'},
 {n:'قصة العمر · رملي',b:['#FBEBD3','#F0D0A8'],ink:'#4A2E20',ac:'#B0713F',f:'Amiri,serif',fx:'petals',ev:'wedding',names:'العنود وماجد',story:'sand'},
 {n:'ظرف الدعوة',b:['#F6EFDD','#E9DDC2'],ink:'#5A4326',ac:'#8B1E2B',f:'Amiri,serif',fx:'none',ev:'wedding',names:'ليلى وعمر',envt:1},
-{n:'منى وعمر',b:['#FBEEE9','#F6DDD6'],eb:'#FBF1EB',tbo:58,ens:'cur',enc:'#F4BFB2',ink:'#6A3B45',ac:'#B8862B',f:'Amiri,serif',fx:'petals',ev:'wedding',names:'منى وعمر',bgt:1,bgs:MUB,pin:MUPIN,cal:'mo',heart:MUH,cdt:1,mono:MUL,gls:1,npos:'b',dk:1,bnd:MUBND}
+{n:'منى وعمر',b:['#FBEEE9','#F6DDD6'],eb:'#FBF1EB',tbo:58,ink:'#6A3B45',ac:'#B8862B',f:'Amiri,serif',fx:'petals',ev:'wedding',names:'منى وعمر',bgt:1,bgs:MUB,pin:MUPIN,cal:'mo',heart:MUH,cdt:1,mono:MUL,gls:1,npos:'b',dk:1,bnd:MUBND}
 ];
 /* ===== قصة العمر: مشاهد مرسومة بالفرشاة ===== */
 const STORY={
@@ -1134,32 +1062,15 @@ function calH(d,dt,ds,ts,vs,t,lt){
     return `<div class="calm" style="--i:0${d.cac?`;--cc:${d.cac}`:''}"><div class="mh"><b class="mm">${mo}</b><span class="my">${lt?y:yr}</span></div><div class="wk">${['SUN','MON','TUE','WED','THU','FRI','SAT'].map(x=>`<b>${x}</b>`).join('')}</div><div class="gd">${g}</div><div class="ft"><span>${wd}</span><i></i><span>${ts}</span></div>${d.hj&&ds?`<small class="hj2">${esc(ds)}</small>`:''}<button class="svd svd2" data-s="${st}" data-ti="${esc(d.title||d.names||'دعوة')}" data-nm="${esc(d.names||'')}" data-lo="${esc(v0)}">${ic}<span>احفظ الموعد</span></button></div>`}
   return `<div class="calc s${cl}" style="--i:0${d.cac?`;--cc:${d.cac}`:''}"><div class="cl1"><div class="cm">${mo} ${yr}</div><div class="cdn">${dn}</div></div><div class="cl2"><div class="cwd">${wd}</div><div class="cti">${ts}</div>${d.hj&&ds?`<small class="chj">${esc(ds)}</small>`:''}</div><button class="svd" data-s="${st}" data-ti="${esc(d.title||d.names||'دعوة')}" data-nm="${esc(d.names||'')}" data-lo="${esc(v0)}">📅 احفظ الموعد</button></div>`;
 }
-var ENS=[['seal','دائري'],['heart','قلب'],['cur','ستارة'],['door','باب'],['env','ظرف ورقي']];
-function ensOf(d,t){return ENS.some(x=>x[0]===d.ens)&&(d.ens!=='env'||t.envt)?d.ens:(t.envt?'env':(t.ens||'seal'))}
-function enLf(x,y,r,s){return `<path class="eg" transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0C5-6 14-6 20 0 14 6 5 6 0 0Z"/><path class="ev" transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M1 0H18" fill="none"/>`}
-function enRs(x,y,s,c){return `<g transform="translate(${x} ${y}) scale(${s})"><circle r="10" class="${c}"/><path d="M-9.2 2C-8-6-2-9.6 3-9.4 8-8.6 10-3 9.4 1.8" fill="none" stroke="#000" stroke-opacity=".13"/><circle r="6.8" fill="#fff" fill-opacity=".26"/><path d="M-5.6 1.2C-5-3.6-1-5.6 2.4-5 5.4-4.2 6-.4 4.6 2.2 3 5-1.6 5.4-3.4 2.8-4.6.8-3-2-.6-2.2 1.4-2.4 2.6-.6 1.6 1" fill="none" stroke="#000" stroke-opacity=".22" stroke-width=".9" stroke-linecap="round"/></g>`}
-function enSp(n){return `<svg class="esp e${n}" viewBox="0 0 140 90" aria-hidden="true"><path class="es" d="M6 82C40 74 72 52 134 14" fill="none"/>${enLf(14,80,-35,.75)}${enLf(26,76,35,.7)}${enLf(46,66,-55,.95)}${enLf(52,64,20,.85)}${enLf(76,51,-50,.9)}${enLf(82,48,28,.75)}${enLf(104,34,-42,.8)}${enLf(110,32,22,.65)}${enLf(124,22,-30,.55)}${enRs(22,74,.55,'fb')}${enRs(40,65,.95,'fb')}${enRs(64,52,1.5,'fc')}${enRs(92,38,1.15,'fa')}${enRs(118,24,.62,'fa')}<g class="ew"><circle cx="50" cy="46" r="1.7"/><circle cx="55" cy="41" r="1.3"/><circle cx="80" cy="62" r="1.6"/><circle cx="104" cy="48" r="1.4"/><circle cx="76" cy="31" r="1.5"/><circle cx="30" cy="58" r="1.3"/><circle cx="34" cy="83" r="1.2"/></g></svg>`}
-var ENBW='<svg viewBox="0 0 120 112" aria-hidden="true"><g class="rb"><path d="M56 44C50 62 40 82 30 106L42 101 46 110C52 86 58 66 63 46Z"/><path d="M64 44C70 62 80 82 90 106L78 101 74 110C68 86 62 66 57 46Z"/><path d="M60 40C40 8 4 8 8 34 10 58 42 52 60 40Z"/><path d="M60 40C80 8 116 8 112 34 110 58 78 52 60 40Z"/></g><g fill="#000" fill-opacity=".15"><path d="M60 40C44 22 20 20 17 34 26 29 44 31 60 40Z"/><path d="M60 40C76 22 100 20 103 34 94 29 76 31 60 40Z"/><path d="M58 46C54 64 46 84 38 103L42 101C49 82 56 64 61 47Z"/></g><g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" stroke-linecap="round"><path d="M54 36C40 18 18 16 14 30"/><path d="M66 36C80 18 102 16 106 30"/><path d="M62 50C66 66 74 84 82 100"/></g><rect class="rk" x="50" y="30" width="20" height="20" rx="7"/><rect x="54" y="33" width="7" height="12" rx="3.5" fill="#fff" fill-opacity=".5"/></svg>';
-var ENHP='M120 206C40 150 6 104 10 62 14 24 46 6 76 8 98 10 112 24 120 40 128 24 142 10 164 8 194 6 226 24 230 62 234 104 200 150 120 206Z';
-var ENSV={seal:'<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="32" cy="24" r="17" stroke-width="1.6"/><circle cx="32" cy="24" r="13.5" opacity=".45"/><circle cx="18" cy="11" r="3.4" fill="currentColor" stroke="none" opacity=".55"/><circle cx="46" cy="37" r="3.4" fill="currentColor" stroke="none" opacity=".55"/><path d="M25 22h14M27 27h10" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg>',
-heart:'<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" aria-hidden="true"><path d="M32 42C14 30 8 22 9 14 10 7 17 4 23 5 27 6 30 9 32 13 34 9 37 6 41 5 47 4 54 7 55 14 56 22 50 30 32 42Z" stroke-width="1.6"/><path d="M26 19h12M28 24h8" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg>',
-cur:'<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="3" width="56" height="5" rx="1.5" fill="currentColor" opacity=".55"/><path d="M5 8h26v38H5z" fill="currentColor" opacity=".22"/><path d="M33 8h26v38H33z" fill="currentColor" opacity=".22"/><path d="M10 8v38M16 8v38M22 8v38M42 8v38M48 8v38M54 8v38" stroke="currentColor" stroke-width=".8" opacity=".35"/><path d="M32 27c-4-6-10-6-9-1 1 4 6 3 9 1zm0 0c4-6 10-6 9-1-1 4-6 3-9 1zm-1 1-3 9m5-9 3 9" fill="currentColor" stroke="currentColor" stroke-width="1.2"/></svg>',
-door:'<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 46V20C12 9 21 3 32 3s20 6 20 17v26" stroke-width="1.6"/><path d="M32 3v43" opacity=".6"/><path d="M17 40V22c0-6 4-11 11-12v30M47 40V22c0-6-4-11-11-12v30" opacity=".45"/><circle cx="29" cy="28" r="1.3" fill="currentColor"/><circle cx="35" cy="28" r="1.3" fill="currentColor"/></svg>',
-env:'<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" aria-hidden="true"><rect x="6" y="9" width="52" height="34" rx="3" stroke-width="1.6"/><path d="M6 11l26 18 26-18" stroke-width="1.6"/><circle cx="32" cy="29" r="4.5" fill="currentColor" opacity=".55" stroke="none"/></svg>'};
-function slH(d,t,st,nm){
-  const art=!!(t.bgs&&t.bnd),ef=d.ef?`font-family:${esc(d.ef)}`:'',c=/^#[0-9a-f]{6}$/i.test(d.enC||'')?d.enC:'';
-  const hint=esc((d.enH||'').trim()||(st==='cur'?'اسحب الربطة أو اضغط عليها':st==='door'?'اضغط لفتح الباب':'اضغط لفتح الدعوة'));
+function ensOf(d,t){return t.envt?'env':'bg'}
+function slH(d,t,nm){
+  const art=!!(t.bgs&&t.bnd),ef=d.ef?`font-family:${esc(d.ef)}`:'';
+  const hint=esc((d.enH||'').trim()||'اضغط لفتح الدعوة');
   const names=`<span class="enm" style="${ef}">${nm.map(x=>x.trim()==='&'?'<b>&amp;</b>':`<i>${esc(x)}</i>`).join('')}</span>`;
-  const ik=/^#[0-9a-f]{6}$/i.test(t.ink||'')?t.ink:'#333',lum=(parseInt(ik.slice(1,3),16)*.299+parseInt(ik.slice(3,5),16)*.587+parseInt(ik.slice(5,7),16)*.114)/255;
-  const vars=`--enc:${c||(st==='door'?'#FBF4EE':(t.enc||'#F4BFB2'))}${lum>.6?';--enk:#4A2E2A':''}${art?`;--u1:url('${t.bgs[1]}');--u4:url('${t.bgs[4]}');--ub:url('${t.bnd[1]}')`:''}`;
-  const frame=art?'<i class="esl"></i><i class="esr"></i><i class="evl"></i><i class="evb"></i>':'<i class="evx"></i>',plq=`<span class="enp">${enSp(1)}${enSp(2)}${names}</span>`,hn=`<small class="enh">${hint}</small>`;
-  let b;
-  if(st==='cur')b=`<i class="cpl"></i><i class="cpr"></i>${frame}${plq}<span class="cbw">${ENBW}</span>${hn}`;
-  else if(st==='door')b=`<span class="dgt"><i class="dl"><b></b>${enSp(3)}</i><i class="dr"><b></b>${enSp(3)}</i></span>${frame}${plq}${hn}`;
-  else b=`${art?'<i class="ent"></i><i class="enb"></i>':''}<span class="enmd">${st==='heart'?`<svg class="ehs" viewBox="0 0 240 216" aria-hidden="true"><path class="eh1" d="${ENHP}"/><path class="eh2" transform="translate(120 110) scale(.9) translate(-120 -110)" d="${ENHP}"/></svg>`:''}${enSp(1)}${enSp(2)}${d.seal&&st==='seal'?`<img src="${d.seal}" alt="">`:names}</span>${hn}`;
-  return `<button class="sl ens ens-${st}${art?' art':''}" data-st="${st}" aria-label="افتح الدعوة" style="${vars}">${b}</button>`;
+  const vars=art?`--u1:url('${t.bgs[1]}');--u4:url('${t.bgs[4]}');--ub:url('${t.bnd[1]}')`:'';
+  return `<button class="sl ens${art?' art':''}" aria-label="افتح الدعوة" style="${vars}">${art?'<i class="ent"></i><i class="enb"></i>':''}<span class="enmd">${d.seal?`<img src="${d.seal}" alt="">`:''}${names}<small class="enh">${hint}</small></span></button>`;
 }
-function openSl(inv,sl){if(!sl||sl.classList.contains('go'))return;sl.classList.add('go');sl.classList.remove('drag');const dl=sl.classList.contains('env')?5300:({cur:1000,door:900}[sl.dataset.st]||380);if(inv&&inv._wait){inv._wait=0;setTimeout(()=>{const p0=inv.querySelector('.pg');if(p0)p0.classList.add('vis')},dl)}}
+function openSl(inv,sl){if(!sl||sl.classList.contains('go'))return;sl.classList.add('go');const dl=sl.classList.contains('env')?5300:500;if(inv&&inv._wait){inv._wait=0;setTimeout(()=>{const p0=inv.querySelector('.pg');if(p0)p0.classList.add('vis')},dl)}}
 var RLS=[['dot','نقاط','<svg viewBox="0 0 52 38" fill="currentColor" aria-hidden="true"><circle cx="45" cy="8" r="2.4"/><rect x="12" y="6.5" width="28" height="3" rx="1.5" opacity=".55"/><circle cx="45" cy="19" r="2.4"/><rect x="18" y="17.5" width="22" height="3" rx="1.5" opacity=".55"/><circle cx="45" cy="30" r="2.4"/><rect x="8" y="28.5" width="32" height="3" rx="1.5" opacity=".55"/></svg>'],
 ['num','مرقّمة','<svg viewBox="0 0 52 38" fill="currentColor" aria-hidden="true"><circle cx="44" cy="7.5" r="4.6"/><circle cx="44" cy="19" r="4.6"/><circle cx="44" cy="30.5" r="4.6"/><g fill="#fff" font-size="6.5" font-family="sans-serif" font-weight="700" text-anchor="middle"><text x="44" y="9.8">1</text><text x="44" y="21.3">2</text><text x="44" y="32.8">3</text></g><rect x="12" y="6" width="26" height="3" rx="1.5" opacity=".55"/><rect x="17" y="17.5" width="21" height="3" rx="1.5" opacity=".55"/><rect x="8" y="29" width="30" height="3" rx="1.5" opacity=".55"/></svg>'],
 ['line','فواصل','<svg viewBox="0 0 52 38" fill="currentColor" aria-hidden="true"><rect x="12" y="4.5" width="28" height="3" rx="1.5" opacity=".55"/><rect x="6" y="13" width="40" height=".8" opacity=".5"/><rect x="16" y="17.5" width="20" height="3" rx="1.5" opacity=".55"/><rect x="6" y="26" width="40" height=".8" opacity=".5"/><rect x="10" y="30.5" width="32" height="3" rx="1.5" opacity=".55"/></svg>'],
@@ -1232,9 +1143,9 @@ function inv(d,t){
   const gp=(d.gallery||[]).filter(u=>/^data:image\//.test(u)),gi=[...gp,...(d.bgs||[]).filter(Boolean),d.nimg].filter(Boolean);
   const gal=`<div class="gal cam2" hidden data-hs="${d.hs?1:0}" data-hg="${d.hg?1:0}"><button class="gx" aria-label="إغلاق">×</button><h3>📸 الكاميرا</h3><label class="snap">📷 التقاط صورة<input type="file" accept="image/*" capture="environment" hidden></label><p class="hint2">${d.hg?'الصور الملتقطة لا تظهر في الدعوة':'صورك الملتقطة تظهر هنا'}</p><div class="gg"></div></div>`;
   const au=msrc?`<audio class="au" src="${esc(msrc)}" loop data-off="${(+d.mh||0)*3600+(+d.mm||0)*60+(+d.ms||0)}" data-auto="${d.mauto===false?0:1}"></audio>`:'';
-  const FLW=cu||t.story?'':florals();
+  const FLW=cu||t.story||t.bgt?'':florals();
   const envN=d.mode==='c'&&d.n2?[d.n1,'&',d.n2]:[d.names||d.n1||''];
-  const ens=ensOf(d,t),useEnv=d.env!==false&&ens==='env';const sl=d.env===false?'':useEnv?`<button class="sl env" aria-label="افتح الدعوة"><div class="ves"><div class="vew"></div><div class="vecd">${(d.hd||'t')==='t'?`<i>${esc(d.title||e[1])}</i>`:(d.hd==='m'?`<i class="vmono">${monoT(d)}</i>`:'')}<b style="${d.nf?`font-family:${d.nf}`:''}">${esc(d.names)}</b></div><div class="veb"><div class="venm" style="${d.ef?`font-family:${d.ef}`:''}">${envN.map(x=>`<i>${esc(x)}</i>`).join('')}</div><div class="veh">اضغط على الختم لفتح الدعوة</div></div><div class="vepk"></div><div class="vef"><div class="vefi"></div><div class="vefb"></div><div class="vesl"></div></div></div></button>`:slH(d,t,ens,envN);
+  const ens=ensOf(d,t),useEnv=d.env!==false&&ens==='env';const sl=d.env===false?'':useEnv?`<button class="sl env" aria-label="افتح الدعوة"><div class="ves"><div class="vew"></div><div class="vecd">${(d.hd||'t')==='t'?`<i>${esc(d.title||e[1])}</i>`:(d.hd==='m'?`<i class="vmono">${monoT(d)}</i>`:'')}<b style="${d.nf?`font-family:${d.nf}`:''}">${esc(d.names)}</b></div><div class="veb"><div class="venm" style="${d.ef?`font-family:${d.ef}`:''}">${envN.map(x=>`<i>${esc(x)}</i>`).join('')}</div><div class="veh">اضغط على الختم لفتح الدعوة</div></div><div class="vepk"></div><div class="vef"><div class="vefi"></div><div class="vefb"></div><div class="vesl"></div></div></div></button>`:slH(d,t,envN);
   const sg=d.sg?(d.sg[0]==='u'?{img:(d.myArt||[])[+d.sg.slice(1)]}:SGS.find(x=>x.id===d.sg)):null;
   const fam=famStr(d);
   const artH='';
@@ -1264,7 +1175,6 @@ function mount(el,d,t,still){
   if(t.fx!=='none')fx(c.querySelector('canvas'),t.fx,d.tc2||t.ac);
   const sp=c.querySelector('.pgs'),dg=c.querySelectorAll('.dg u'),pgs=c.querySelectorAll('.pg');
   if(c._wait&&pgs[0])pgs[0].classList.remove('vis');
-  {const bw=c.querySelector('.sl.ens-cur .cbw');if(bw){const sl=bw.closest('.sl');let y0=null,dy=0;bw.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;try{bw.setPointerCapture(e.pointerId)}catch(_){}sl.classList.add('drag')});bw.addEventListener('pointermove',e=>{if(y0==null)return;const z=sl.offsetHeight?sl.getBoundingClientRect().height/sl.offsetHeight:1;dy=Math.max(0,Math.min(150,(e.clientY-y0)/z));sl.style.setProperty('--dy',dy.toFixed(1)+'px');sl.style.setProperty('--dp',(dy/150).toFixed(3))});const up=()=>{if(y0==null)return;y0=null;sl.classList.remove('drag');if(dy>18)openSl(c,sl);else{sl.style.setProperty('--dy','0px');sl.style.setProperty('--dp','0')}};bw.addEventListener('pointerup',up);bw.addEventListener('pointercancel',up)}}
   if(dg[0])dg[0].classList.add('on');
   if(os){sp.style.scrollBehavior='auto';sp.scrollTop=os;sp.style.scrollBehavior='';const k=Math.round(sp.scrollTop/sp.clientHeight);dg.forEach((u,i)=>u.classList.toggle('on',i===k))}
   sp.addEventListener('scroll',()=>{const k=Math.round(sp.scrollTop/sp.clientHeight);dg.forEach((u,i)=>u.classList.toggle('on',i===k))});
@@ -1582,8 +1492,8 @@ ${d.qe?`<button class="trybtn" data-a="qtry">✨ جرّب كيف يستقبل ض
 <div class="imgc"><div class="lb">📅 شكل التقويم</div><div class="two" style="grid-template-columns:repeat(5,1fr)">${cs.map(([v,l])=>`<button class="op ev gl" data-a="cals" data-v="${v}" aria-pressed="${(d.cals||(tp().bgt?'5':'1'))===v}">${l}</button>`).join('')}</div>${col('cac','🎨','لون التقويم','#B8862B')}<p class="hint">الشكل يظهر في صفحة الموعد داخل الدعوة — مرّر المعاينة للأسفل لتشوفه.</p></div>
 ${(()=>{const cp=cdPos(d,tp()),cst=cdSt(d),pc=/^#[0-9a-f]{6}$/i.test(d.cdC||'')?d.cdC:(d.tc2||tp().ac||'#B8862B');return `<div class="imgc"><div class="lb">⏳ العد التنازلي</div><div class="two" style="grid-template-columns:repeat(3,1fr)">${[['cal','تحت التقويم'],['end','صفحة مستقلة'],['off','إخفاء']].map(([v,l])=>`<button class="op ev gl" data-a="cdp" data-v="${v}" aria-pressed="${cp===v}">${l}</button>`).join('')}</div>${cp==='off'?'':`<div class="top" style="margin-top:14px"><div><b>العنوان</b><p class="hint">يظهر فوق العداد</p></div><button class="sw2" role="switch" aria-checked="${d.cdLo!==false}" aria-label="إظهار عنوان العد التنازلي" data-a="cdlo"></button></div>${d.cdLo!==false?`<input data-k="cdL" maxlength="40" value="${esc(d.cdL||'')}" placeholder="باقٍ على الموعد" aria-label="عنوان العد التنازلي" style="margin-top:10px">`:''}<div class="lb" style="margin-top:16px">شكل العداد</div><div class="cdo">${CDS.map(([v,l])=>`<button class="op ev gl" data-a="cds" data-v="${v}" aria-pressed="${cst===v}"><div class="cdw cs-${v}" style="--cdc:${pc}"><div class="cd">${cdIn(v,[12,8,45,30])}</div></div><span>${l}</span></button>`).join('')}</div><label class="rg">حجم العداد<input type="range" dir="ltr" min="70" max="130" step="5" data-k="cdZ" value="${d.cdZ??100}" aria-label="حجم العد التنازلي"></label>${col('cdC','🎨','لون العداد','#B8862B')}`}</div>`})()}`}},
 {t:'إعدادات إضافية',q:'اقتربنا من النهاية! تفضيلات أخيرة؟ 🎨',b:()=>{const d=S.d,fo=FO;
-  const est=ensOf(d,tp()),ecr=(k,lab,def)=>`<div class="cl" style="margin-top:12px"><b><span>🎨</span>${lab}</b><div class="cr2"><input type="color" data-c="${k}" value="${d[k]||def}" aria-label="${lab}"><input type="text" data-c="${k}" dir="ltr" maxlength="7" placeholder="${def}" value="${d[k]||''}" aria-label="${lab} (hex)"><button class="xx" data-a="clr" data-c="${k}" aria-label="مسح">×</button></div></div>`;
-  return `<div class="imgc" style="margin-top:0"><div class="top"><div><b>✉️ الظرف</b><p class="hint">أول شيء يشوفه الضيف: أسماؤكم على ظرف بنفس ثيم الدعوة، ويفتحه بلمسة</p></div><button class="sw2" role="switch" aria-checked="${d.env!==false}" aria-label="عرض الظرف عند فتح الدعوة" data-a="tgo" data-t="env"></button></div>${d.env===false?'':`<div class="lb" style="margin-top:14px">شكل الظرف</div><div class="eno">${ENS.filter(([v])=>v!=='env'||tp().envt).map(([v,l])=>`<button class="op ev gl" data-a="ens" data-v="${v}" aria-pressed="${est===v}">${ENSV[v]}<span>${l}</span></button>`).join('')}</div>${est==='env'?'':`<label>نص التلميح<input data-k="enH" maxlength="40" value="${esc(d.enH||'')}" placeholder="${est==='cur'?'اسحب الربطة أو اضغط عليها':est==='door'?'اضغط لفتح الباب':'اضغط لفتح الدعوة'}"></label>`}<label>خط الأسماء على الظرف<select data-k="ef"><option value="">افتراضي</option>${FO(d.ef)}</select></label><div class="pvb g" id="pv-e"></div>${est==='cur'?ecr('enC','لون الستارة',tp().enc||'#F4BFB2'):est==='door'?ecr('enC','لون الباب','#FBF4EE'):''}<button class="lk enrp" data-a="enrp">↻ أغلق الظرف من جديد في المعاينة</button><p class="hint" style="margin-top:6px">👈 المعاينة تعرض الظرف الحين — اضغط عليه${est==='cur'?' أو اسحب الربطة لتحت':''} وجرّب الفتح.</p>`}</div>
+  const est=ensOf(d,tp());
+  return `<div class="imgc" style="margin-top:0"><div class="top"><div><b>✉️ الظرف</b><p class="hint">أول شيء يشوفه الضيف: أسماؤكم على خلفية الدعوة، ويفتحها بلمسة</p></div><button class="sw2" role="switch" aria-checked="${d.env!==false}" aria-label="عرض الظرف عند فتح الدعوة" data-a="tgo" data-t="env"></button></div>${d.env===false?'':`${est==='env'?'':`<label style="margin-top:14px">نص التلميح<input data-k="enH" maxlength="40" value="${esc(d.enH||'')}" placeholder="اضغط لفتح الدعوة"></label>`}<label>خط الأسماء على الظرف<select data-k="ef"><option value="">افتراضي</option>${FO(d.ef)}</select></label><div class="pvb g" id="pv-e"></div><button class="lk enrp" data-a="enrp">↻ أغلق الظرف من جديد في المعاينة</button><p class="hint" style="margin-top:6px">👈 المعاينة تعرض الظرف الحين — اضغط عليه وجرّب الفتح.</p>`}</div>
 <div class="imgc"><label style="margin:0">خط النص العام<select data-k="gf"><option value="">افتراضي (حسب القالب)</option>${FO(d.gf)}</select></label><div class="pvb" id="pv-g"></div>
 <div class="rowt"><div><span>توقيع «صُمّمت هذه الدعوة بواسطة»</span><small>يظهر في آخر الدعوة</small></div><button class="sw2" role="switch" aria-checked="${d.by!==false}" aria-label="توقيع صُمّمت هذه الدعوة بواسطة" data-a="tgo" data-t="by"></button></div>
 <label>اسم الموقّع (اختياري)<input type="text" data-k="byn" maxlength="40" value="${esc(d.byn)}" placeholder="اتركه فارغاً لعرض «دعواتي»"></label></div>`}},
@@ -1646,7 +1556,7 @@ $('#wz').addEventListener('click',async e=>{
   else if(a==='pick')$('#u-'+b.dataset.u).click();
   else if(a==='rmpg'){S.d.bgs[cp]='';draw(true)}
   else if(a==='rmseal'){S.d.seal='';draw(true)}
-  else if(a==='lat'){S.d.lat=!(S.d.lat!==undefined?!!S.d.lat:!!tp().bgt);draw(true)}else if(a==='orn'){S.d.orn=!(S.d.orn===undefined?!tp().bgt:S.d.orn);draw(true)}else if(a==='fnt'){const k=b.dataset.k;S.d[k]=b.dataset.v;b.parentElement.querySelectorAll('.fpo').forEach(x=>x.setAttribute('aria-pressed',x===b));pv();clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),150)}else if(a==='npos'){S.d.npos=b.dataset.v;draw(true)}else if(a==='ens'){S.d.ens=b.dataset.v;draw(true)}else if(a==='enrp'){draw(true)}else if(a==='pmto'){S.d.pmTo=S.d.pmTo===false;draw(true)}else if(a==='pmsa'){S.d.pmSA=b.dataset.v;draw(true)}else if(a==='rls'){S.d.rlS=b.dataset.v;draw(true)}else if(a==='rlto'){S.d.rlTo=S.d.rlTo===false;draw(true)}else if(a==='cdp'){S.d.cdP=b.dataset.v;draw(true)}else if(a==='cds'){S.d.cdS=b.dataset.v;draw(true)}else if(a==='cdlo'){S.d.cdLo=S.d.cdLo===false;draw(true)}else if(a==='pgan'){S.d.pgAn=S.d.pgAn===false;draw(true)}else if(a==='pgto'){S.d.pgTo=S.d.pgTo===false;draw(true)}else if(a==='pgs'){S.d.pgS=b.dataset.v;draw(true)}else if(a==='pnt'){S.d.pnT=b.dataset.v;draw(true)}else if(a==='dk'){S.d.dk=!(S.d.dk===undefined?!!tp().dk:S.d.dk);draw(true)}else if(a==='gls'){S.d.gls=!(S.d.gls===undefined?!!tp().gls:S.d.gls);draw(true)}else if(a==='cals'){S.d.cals=b.dataset.v;draw(true)}else if(a==='clr'){S.d[b.dataset.c]='';draw(true)}
+  else if(a==='lat'){S.d.lat=!(S.d.lat!==undefined?!!S.d.lat:!!tp().bgt);draw(true)}else if(a==='orn'){S.d.orn=!(S.d.orn===undefined?!tp().bgt:S.d.orn);draw(true)}else if(a==='fnt'){const k=b.dataset.k;S.d[k]=b.dataset.v;b.parentElement.querySelectorAll('.fpo').forEach(x=>x.setAttribute('aria-pressed',x===b));pv();clearTimeout(to);to=setTimeout(()=>mount($('#studioInv'),S.d,tp(),true),150)}else if(a==='npos'){S.d.npos=b.dataset.v;draw(true)}else if(a==='enrp'){draw(true)}else if(a==='pmto'){S.d.pmTo=S.d.pmTo===false;draw(true)}else if(a==='pmsa'){S.d.pmSA=b.dataset.v;draw(true)}else if(a==='rls'){S.d.rlS=b.dataset.v;draw(true)}else if(a==='rlto'){S.d.rlTo=S.d.rlTo===false;draw(true)}else if(a==='cdp'){S.d.cdP=b.dataset.v;draw(true)}else if(a==='cds'){S.d.cdS=b.dataset.v;draw(true)}else if(a==='cdlo'){S.d.cdLo=S.d.cdLo===false;draw(true)}else if(a==='pgan'){S.d.pgAn=S.d.pgAn===false;draw(true)}else if(a==='pgto'){S.d.pgTo=S.d.pgTo===false;draw(true)}else if(a==='pgs'){S.d.pgS=b.dataset.v;draw(true)}else if(a==='pnt'){S.d.pnT=b.dataset.v;draw(true)}else if(a==='dk'){S.d.dk=!(S.d.dk===undefined?!!tp().dk:S.d.dk);draw(true)}else if(a==='gls'){S.d.gls=!(S.d.gls===undefined?!!tp().gls:S.d.gls);draw(true)}else if(a==='cals'){S.d.cals=b.dataset.v;draw(true)}else if(a==='clr'){S.d[b.dataset.c]='';draw(true)}
   else if(a==='sflt'){sf=!sf;panel()}
   else if(a==='rmart'){(S.d.myArt||[]).splice(+b.dataset.i,1);if(/^u/.test(S.d.sg||''))S.d.sg='';draw(true)}
   else if(a==='rmg'){S.d.gallery.splice(+b.dataset.i,1);draw(true)}
