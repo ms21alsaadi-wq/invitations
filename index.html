@@ -430,6 +430,9 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .inv .prg .prr{position:absolute;top:var(--py,0px);left:50%;width:22px;height:22px;margin:-11px 0 0 -10.5px;box-sizing:border-box;border-radius:50%;border:3px solid var(--ac);background:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 22%,transparent),0 4px 12px color-mix(in srgb,var(--ac) 35%,transparent);z-index:1;pointer-events:none;transition:opacity .4s}
 .inv .prg.ps-side .prr{left:auto;right:auto;inset-inline-start:13.5px;margin:-11px 0 0}
 .inv .prg.pan ol.done .prr{opacity:0}
+.inv .prg ol.ln::before,.inv .prg.ps-side ol.ln::before{inset-block:auto;top:var(--l0);height:max(0px,calc(var(--l1) - var(--l0)))}
+.inv .prg.pan ol.ln::after,.inv .prg.pan.ps-side ol.ln::after{top:var(--l0);height:min(max(0px,calc(var(--py,0px) - var(--l0))),max(0px,calc(var(--l1) - var(--l0))))}
+.inv .prg ol.ln .prr{top:clamp(var(--l0),var(--py,0px),var(--l1))}
 .inv .prg.pan li i{position:relative;z-index:2;transition:transform .45s cubic-bezier(.2,.8,.3,1.4),opacity .4s,box-shadow .4s}
 .inv .prg.pan li .pt,.inv .prg.pan li .ph2{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 .inv .prg.pan li:not(.on) i{transform:scale(.5);opacity:.45;box-shadow:none}
@@ -1142,6 +1145,9 @@ function mount(el,d,t,still){
   if(dg[0])dg[0].classList.add('on');
   if(os){sp.style.scrollBehavior='auto';sp.scrollTop=os;sp.style.scrollBehavior='';const k=Math.round(sp.scrollTop/sp.clientHeight);dg.forEach((u,i)=>u.classList.toggle('on',i===k))}
   sp.addEventListener('scroll',()=>{const k=Math.round(sp.scrollTop/sp.clientHeight);dg.forEach((u,i)=>u.classList.toggle('on',i===k))});
+  const lns=[...c.querySelectorAll('.prg.ps-tl ol,.prg.ps-side ol')];
+  if(lns.length){const tlL=()=>{if(!c.isConnected)return;lns.forEach(ol=>{const is=[...ol.querySelectorAll(':scope>li>i')];if(!is.length||!ol.offsetHeight)return;const r=ol.getBoundingClientRect(),z=r.height/ol.offsetHeight,cy=e=>{const q=e.getBoundingClientRect();return ((q.top+q.height/2-r.top)/z).toFixed(1)+'px'};ol.style.setProperty('--l0',cy(is[0]));ol.style.setProperty('--l1',cy(is[is.length-1]));ol.classList.add('ln')})};
+    tlL();setTimeout(tlL,60);setTimeout(tlL,1200);if(document.fonts)document.fonts.ready.then(tlL);if('ResizeObserver' in window){const ro=new ResizeObserver(()=>{if(!c.isConnected){ro.disconnect();return}tlL()});lns.forEach(ol=>ro.observe(ol))}}
   const tls=[...c.querySelectorAll('.prg.pan ol')];
   if(tls.length){const upd=()=>{if(!c.isConnected)return;const sr=sp.getBoundingClientRect();if(!sr.height)return;const end=sp.scrollTop+sp.clientHeight>=sp.scrollHeight-4;tls.forEach(ol=>{const r=ol.getBoundingClientRect(),z=ol.offsetHeight?r.height/ol.offsetHeight:1,hh=ol.offsetHeight;let y=end?hh:Math.max(0,Math.min(hh,(sr.top+sr.height*.62-r.top)/z));ol.style.setProperty('--py',y.toFixed(1)+'px');ol.classList.toggle('done',y>=hh-1);ol.querySelectorAll(':scope>li').forEach(li=>{const i=li.querySelector('i');if(!i)return;const ir=i.getBoundingClientRect(),cy=(ir.top+ir.height/2-r.top)/z;li.classList.toggle('on',cy<=y+3)})})};
     sp.addEventListener('scroll',upd,{passive:true});upd();setTimeout(upd,60);if(document.fonts)document.fonts.ready.then(upd);setTimeout(upd,1200)}
