@@ -130,6 +130,7 @@ h2.t{font:700 30px Amiri,serif;margin:0 0 6px;color:var(--pr)}
 .tn{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-size:30px;font-style:normal;border:1px solid var(--ln);flex:none}
 .cust:focus-visible,.rw:focus-visible,.sc:focus-visible,.lk:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
 .inv .pgs{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.inv .pgs>.pg,.inv .pgs>.stg{translate:0 var(--asf,0px)}
 .inv .pgs::-webkit-scrollbar{display:none}
 .inv .pg{flex:0 0 auto;position:relative;background-size:cover;background-position:center}
 .inv .pg.first{min-height:100%;display:flex;flex-direction:column}.inv .pg.first .in{flex:1}
