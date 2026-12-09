@@ -798,7 +798,8 @@ button.hb{cursor:pointer}
 .amm{margin:0;min-height:22px;font-size:14px;color:#B3261E}.amm.ok{color:#1E7B3E}
 .lkb{display:grid;gap:10px;justify-items:stretch;width:100%}.lkb input{font:400 14px Tajawal,sans-serif;padding:11px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);width:100%}
 .lkb .nx{justify-content:center;text-decoration:none}
-#pubv{position:fixed;inset:0;z-index:70;background:#0B0F14;display:grid;place-items:center;overflow:auto}#pubv[hidden]{display:none}
+#pubv{position:fixed;inset:0;z-index:70;background:#0B0F14;display:grid;place-items:center;overflow:auto;overscroll-behavior:none;touch-action:manipulation}
+html.pubm,html.pubm body{height:100%;overflow:hidden;overscroll-behavior:none}#pubv .inv .pgs{overscroll-behavior:contain}.inv .sl.gone{display:none}#pubv[hidden]{display:none}
 .pm{color:#fff;font:500 18px Tajawal,sans-serif;padding:24px;text-align:center;margin:0}
 .mh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #myl{display:grid;gap:16px;margin-top:18px}
@@ -1189,7 +1190,7 @@ function slH(d,t,nm){
   const vars=art?`--u1:url('${t.bgs[1]}');--u4:url('${t.bgs[4]}');--ub:url('${t.bnd[1]}')`:'';
   return `<button class="sl ens${art?' art':''}" aria-label="افتح الدعوة" style="${vars}">${art?'<i class="ent"></i><i class="enb"></i>':''}<span class="enmd">${d.seal?`<img src="${d.seal}" alt="">`:''}${names}<small class="enh">${hint}</small></span></button>`;
 }
-function openSl(inv,sl){if(!sl||sl.classList.contains('go'))return;sl.classList.add('go');const dl=sl.classList.contains('env')?5300:500;if(inv&&inv._wait){inv._wait=0;setTimeout(()=>{const p0=inv.querySelector('.pg');if(p0)p0.classList.add('vis')},dl)}}
+function openSl(inv,sl){if(!sl||sl.classList.contains('go'))return;sl.classList.add('go');if(sl.classList.contains('cw'))setTimeout(()=>sl.classList.add('gone'),2600);const dl=sl.classList.contains('env')?5300:500;if(inv&&inv._wait){inv._wait=0;setTimeout(()=>{const p0=inv.querySelector('.pg');if(p0)p0.classList.add('vis')},dl)}}
 (()=>{const u=(sd,cx,cy,r=.62)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" preserveAspectRatio="none"><defs><radialGradient id="g" cx="${cx}" cy="${cy}" r="${r}"><stop offset=".3" stop-color="#fff"/><stop offset=".72" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="f" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".011 .017" numOctaves="5" seed="${sd}"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -.62" result="a"/><feComposite in="SourceGraphic" in2="a" operator="arithmetic" k1="1.1" k2=".42" k3="0" k4="0"/></filter></defs><rect width="300" height="400" fill="url(#g)" filter="url(#f)"/></svg>`)}")`;
   const st=document.createElement('style');st.textContent=`.inv .cld>.c1,.inv .cv-m>.c1{--clm:${u(7,.64,.5)}}.inv .cld>.c2,.inv .cv-m>.c2{--clm:${u(23,.36,.48)}}.inv .cwl>.k1,.inv .cwl>.k5{--clm:${u(7,.5,.5,.5)}}.inv .cwl>.k3{--clm:${u(41,.5,.5,.5)}}.inv .cwl>.k2,.inv .cwl>.k6{--clm:${u(23,.5,.5,.5)}}.inv .cwl>.k4{--clm:${u(57,.5,.5,.5)}}`;document.head.appendChild(st)})();
 (()=>{const m=a=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="864" height="1216" viewBox="0 0 864 1216"><linearGradient id="g" x1="0" y1="0" x2="0" y2="1216" gradientUnits="userSpaceOnUse">${a.map(([o,v])=>`<stop offset="${o}" stop-color="#fff" stop-opacity="${v}"/>`).join('')}</linearGradient><rect width="864" height="1216" fill="url(#g)"/></svg>`)}")`;const e=document.createElement('style');e.textContent=`.inv .cvl>.cv-b{--cvm:${m([[0,0],[.205,0],[.25,1],[.585,1],[.605,0],[1,0]])}}.inv .cvl>.cv-t{--cvm:${m([[0,1],[.25,1],[.28,0],[1,0]])}}.inv .cvl>.cv-a{--cvm:${m([[0,0],[.56,0],[.585,1],[1,1]])}}`;document.head.appendChild(e)})();
@@ -2037,7 +2038,9 @@ async function bootPublic(){
   }}
   else try{const k=JSON.parse(localStorage.getItem('tk_'+PUBSLUG)||'null'),iv=box.querySelector('.inv');
     if(k&&k.t&&iv)addPass(iv,k.n,k.g,k.t)}catch(_){}
-  const fit=()=>{const e=box.firstElementChild;if(e)e.style.zoom=Math.min(innerHeight/640,innerWidth/360)};fit();addEventListener('resize',fit);
+  document.documentElement.classList.add('pubm');const vm=document.querySelector('meta[name=viewport]');if(vm)vm.content='width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover';
+  const pr=document.createElement('i');pr.style.cssText='position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';document.body.appendChild(pr);
+  let lw=0,lh=0;const fit=()=>{const w=innerWidth,h=pr.offsetHeight||innerHeight,ae=document.activeElement;if(w===lw&&(Math.abs(h-lh)<2||(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))))return;lw=w;lh=h;const e=box.firstElementChild;if(e)e.style.zoom=Math.min(h/640,w/360)};fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));
 }
 /* dashboard */
 let RS={},PH={},TK={},GL={},INV={};
